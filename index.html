@@ -164,12 +164,48 @@ h2,h3{color:var(--gold2)}
  background:linear-gradient(120deg,#51442e,#263542);
  border:1px solid #92794c;
 }
+
+/* OWNER AI */
+.owner-ai-card{border:1px solid #92794c}
+.ai-agent-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.ai-agent-button{
+ margin:0;text-align:left;color:#f4f1e9;
+ background:linear-gradient(120deg,#29394a,#182431);
+ border:1px solid #667486;box-shadow:none;
+}
+.ai-agent-button.selected{
+ border:2px solid var(--gold);
+ background:linear-gradient(120deg,#51442e,#263542);
+}
+.ai-chat-box{
+ height:320px;overflow-y:auto;padding:12px;
+ border:1px solid #394b5d;border-radius:13px;
+ background:#0c141e;margin-top:12px;
+}
+.ai-bubble{
+ max-width:92%;padding:11px 13px;border-radius:13px;
+ margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.5;font-size:14px;
+}
+.ai-bubble.user{
+ margin-left:auto;background:#51442e;color:#fff0ce;
+ border:1px solid #92794c;
+}
+.ai-bubble.bot{
+ margin-right:auto;background:#243342;color:#f4f1e9;
+ border:1px solid #46596c;
+}
+.ai-input-row{display:flex;gap:8px;align-items:center}
+.ai-input-row input{flex:1;min-width:0}
+.ai-input-row button{width:82px;flex-shrink:0}
+.ai-status{min-height:20px}
 .live-preview{width:100%;max-height:300px;background:#000;border-radius:12px}
 @media(max-width:430px){
  .container{padding:11px}.home-grid{gap:9px}
  .home-card{padding:13px;min-height:140px}
  .brand-name{font-size:18px}
  .send-row button{width:78px;padding:13px 5px}
+ .ai-input-row button{width:72px;padding:13px 5px}
 }
 </style>
 </head>
@@ -285,7 +321,7 @@ h2,h3{color:var(--gold2)}
    <h3>💬 Public Community</h3>
    <div id="messages"></div>
    <div class="send-row">
-    <input id="messageInput" maxlength="2000" placeholder="Write your message...">
+    <input id="messageInput" maxlength="2000" placeholder="Write a message...">
     <button id="sendButton">Send</button>
    </div>
    <p id="chatStatus" class="small"></p>
@@ -368,6 +404,10 @@ let profileRef=null,membersRef=null,gamingRef=null,gamingListener=null;
 let localStream=null,activeStreamId=null;
 
 const OWNER_UID="0ludLj5SwNbJtahIdrcxl4pY2Op2";
+const AI_BACKEND_URL="https://zenvix-ai-backend-v2.minevirk509.workers.dev";
+
+let selectedOwnerAgent="group-manager";
+let ownerAISending=false;
 
 function isOwner(){
  return !!currentUser&&!currentUser.isAnonymous&&currentUser.uid===OWNER_UID;
@@ -396,9 +436,7 @@ function showPage(page){
  $("bottomNav").style.display="grid";
  window.scrollTo(0,0);
 }
-function openFeature(page){
- showPage(page);
-}
+function openFeature(page){showPage(page)}
 document.querySelectorAll(".nav-item").forEach(button=>{
  button.onclick=()=>showPage(button.dataset.page);
 });
@@ -480,23 +518,149 @@ async function handleAuthState(user){
  }catch(e){showError("status",e)}
 }
 
-/* OWNER AREA */
+/* OWNER AREA AND THREE PRIVATE AI AGENTS */
 function buildOwnerDashboard(){
  const panel=$("ownerDashboard");
  if(!isOwner()){panel.innerHTML="";return}
+
  panel.innerHTML=`
- <div class="card">
-  <span class="small">AUTHORIZED OWNER</span>
+ <div class="card owner-ai-card">
+  <span class="small">AUTHORIZED OWNER ONLY</span>
   <h3>👑 ZENVIX OWNER DASHBOARD</h3>
-  <p class="small">Owner account recognized.</p>
+  <p class="small">Your private AI assistants. Only the authorized owner account can open this area.</p>
   <button id="ownerAIButton">Open Private Owner AI Room</button>
+
   <div id="ownerAIBox" style="display:none">
-   <p class="small">Group Manager AI, Investment AI and Personal Owner AI are planned. A secure AI backend is required before they can respond.</p>
+   <h3 class="section-title">Your Three AI Assistants</h3>
+   <div class="ai-agent-grid">
+    <button class="ai-agent-button selected" data-agent="group-manager">
+     👥 Group Manager AI
+     <div class="small">Group and member management guidance</div>
+    </button>
+    <button class="ai-agent-button" data-agent="investment">
+     📊 Investment AI
+     <div class="small">Investment analysis and risk guidance</div>
+    </button>
+    <button class="ai-agent-button" data-agent="personal-owner">
+     👑 Personal Owner AI
+     <div class="small">Private app management assistant</div>
+    </button>
+   </div>
+
+   <div class="card">
+    <h3 id="ownerAIChatTitle">👥 Group Manager AI</h3>
+    <p class="small">You are chatting privately with your selected ZENVIX AI assistant.</p>
+    <div id="ownerAIChat" class="ai-chat-box">
+     <div class="ai-bubble bot">Assalam-o-Alaikum! I am your ZENVIX AI assistant. Send me a message to begin.</div>
+    </div>
+    <div class="ai-input-row">
+     <input id="ownerAIInput" maxlength="5000" placeholder="Write your message...">
+     <button id="ownerAISend">Send</button>
+    </div>
+    <p id="ownerAIStatus" class="small ai-status">AI connection is ready for testing.</p>
+   </div>
   </div>
  </div>`;
+
  $("ownerAIButton").onclick=()=>{
-  $("ownerAIBox").style.display=$("ownerAIBox").style.display==="none"?"block":"none";
+  const box=$("ownerAIBox");
+  box.style.display=box.style.display==="none"?"block":"none";
  };
+
+ document.querySelectorAll(".ai-agent-button").forEach(button=>{
+  button.onclick=()=>selectOwnerAgent(button.dataset.agent);
+ });
+
+ $("ownerAISend").onclick=sendOwnerAIMessage;
+ $("ownerAIInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+   e.preventDefault();sendOwnerAIMessage();
+  }
+ });
+}
+
+function selectOwnerAgent(agent){
+ if(!isOwner())return;
+ const names={
+  "group-manager":"👥 Group Manager AI",
+  "investment":"📊 Investment AI",
+  "personal-owner":"👑 Personal Owner AI"
+ };
+ if(!names[agent])return;
+ selectedOwnerAgent=agent;
+ document.querySelectorAll(".ai-agent-button").forEach(button=>{
+  button.classList.toggle("selected",button.dataset.agent===agent);
+ });
+ $("ownerAIChatTitle").textContent=names[agent];
+ $("ownerAIChat").innerHTML=
+  '<div class="ai-bubble bot">You are now chatting with '+escapeText(names[agent])+'. How can I help you?</div>';
+ $("ownerAIStatus").textContent="Selected: "+names[agent];
+}
+
+function addOwnerAIMessage(text,type){
+ const box=$("ownerAIChat");
+ if(!box)return;
+ const bubble=document.createElement("div");
+ bubble.className="ai-bubble "+type;
+ bubble.textContent=text;
+ box.appendChild(bubble);
+ box.scrollTop=box.scrollHeight;
+}
+
+async function sendOwnerAIMessage(){
+ if(!isOwner()){
+  $("ownerAIStatus").textContent="Owner access only.";
+  return;
+ }
+ if(ownerAISending)return;
+ const input=$("ownerAIInput");
+ const message=input.value.trim();
+ if(!message)return;
+ if(!currentUser){
+  $("ownerAIStatus").textContent="Please sign in again.";
+  return;
+ }
+
+ ownerAISending=true;
+ $("ownerAISend").disabled=true;
+ input.disabled=true;
+ addOwnerAIMessage(message,"user");
+ input.value="";
+ $("ownerAIStatus").textContent="Connecting to your AI assistant...";
+
+ try{
+  const idToken=await currentUser.getIdToken();
+  const response=await fetch(AI_BACKEND_URL+"/api/chat",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+idToken
+   },
+   body:JSON.stringify({
+    agent:selectedOwnerAgent,
+    message:message
+   })
+  });
+
+  let data={};
+  try{data=await response.json()}catch(e){}
+
+  if(!response.ok||!data.success){
+   throw new Error(data.error||data.details||("AI server error: "+response.status));
+  }
+
+  if(!data.reply)throw new Error("AI returned an empty response.");
+  addOwnerAIMessage(data.reply,"bot");
+  $("ownerAIStatus").textContent="AI connected successfully.";
+ }catch(error){
+  addOwnerAIMessage("Sorry, the AI request failed: "+error.message,"bot");
+  $("ownerAIStatus").textContent="Connection error: "+error.message;
+ }finally{
+  ownerAISending=false;
+  $("ownerAISend").disabled=false;
+  input.disabled=false;
+  input.focus();
+ }
 }
 
 /* PROFILE AND PRESENCE */
