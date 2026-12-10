@@ -1,1136 +1,549 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZENVIX</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#10151d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-<style>
 *{box-sizing:border-box}
+
 :root{
- --bg:#0b1018;--panel:#151e29;--panel2:#1c2937;
- --line:#354455;--gold:#d7b879;--gold2:#f0d9a4;
- --white:#f4f1e9;--muted:#a8b1bc;--red:#d65c65;
+ --bg:#050d1b;
+ --panel:#101d32;
+ --panel2:#172744;
+ --line:#344663;
+ --gold:#e7ae35;
+ --gold2:#ffe18a;
+ --white:#f5f7ff;
+ --muted:#b5c1d4;
+ --red:#d65c65;
 }
+
 body{
- margin:0;min-height:100vh;color:var(--white);
+ margin:0;
+ min-height:100vh;
+ color:var(--white);
  font-family:Arial,sans-serif;
  background:
- radial-gradient(ellipse at 15% 0%,#293748 0,transparent 38%),
- radial-gradient(ellipse at 100% 55%,#302b27 0,transparent 35%),
- linear-gradient(145deg,#090e15,#111a25 55%,#0a1018);
- padding-bottom:90px;
+ radial-gradient(ellipse at 85% 12%,#142c50 0,transparent 35%),
+ radial-gradient(ellipse at 5% 65%,#10213b 0,transparent 40%),
+ linear-gradient(145deg,#040a16,#09162b 55%,#050b17);
+ padding-bottom:95px;
 }
+
 button,input,select{font:inherit}
+
 button{
- width:100%;padding:14px;margin-top:10px;border:1px solid #b99b60;
- border-radius:12px;color:#171b20;font-weight:bold;cursor:pointer;
- background:linear-gradient(110deg,#c5a76c,#f0d9a4);
- box-shadow:0 5px 18px #0004;
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:1px solid #dcae48;
+ border-radius:13px;
+ color:#101827;
+ font-weight:bold;
+ cursor:pointer;
+ background:linear-gradient(110deg,#d99b24,#ffe18a);
+ box-shadow:0 4px 18px #e5a92b30;
 }
+
 button:disabled{opacity:.5;cursor:not-allowed}
+
 input,select{
- width:100%;padding:14px;margin-top:10px;border-radius:12px;
- border:1px solid #465466;background:#e9edf1;color:#111820;
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border-radius:12px;
+ border:1px solid #405474;
+ background:#e9edf5;
+ color:#111820;
 }
+
 input:focus{outline:2px solid var(--gold)}
+
 .container{width:min(900px,100%);margin:auto;padding:15px}
+
 .panel,.card,.room-card{
- background:linear-gradient(145deg,#1b2735,#121b26);
- border:1px solid var(--line);border-radius:19px;padding:17px;
- margin-top:15px;box-shadow:0 12px 30px #0004;
+ background:linear-gradient(145deg,#142541,#0b1629);
+ border:1px solid #344967;
+ border-radius:20px;
+ padding:17px;
+ margin-top:15px;
+ box-shadow:0 12px 30px #0007;
 }
+
 h1,h2,h3{margin-top:0}
 h2,h3{color:var(--gold2)}
 .small{font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .muted{color:var(--muted)}
+
 #loginPanel{max-width:520px;margin:35px auto}
 .google{background:#f7f7f7;color:#222;border-color:#ddd}
 .logout,.danger{background:linear-gradient(110deg,#8e3440,#cf5962);color:white;border:0}
 #appPanel{display:none}
 #status,#loginStatus{overflow-wrap:anywhere}
+
+/* PREMIUM ZENVIX HEADER */
 .brandbar{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:12px 15px;background:#111a25dd;border:1px solid #394657;
- border-radius:17px;backdrop-filter:blur(15px);
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:14px 16px;
+ background:linear-gradient(110deg,#091426,#101d35 65%,#0a1222);
+ border:1px solid #53617a;
+ border-radius:22px;
+ box-shadow:0 5px 22px #0008,0 0 15px #e4ad3430;
+ overflow:hidden;
 }
-.brand-left{display:flex;align-items:center;gap:11px}
+
+.brandbar:after{
+ content:"";
+ position:absolute;
+ width:45%;
+ height:2px;
+ right:0;
+ bottom:0;
+ background:linear-gradient(90deg,transparent,#f5bd42,#ffe8a0);
+ box-shadow:0 0 12px #ffbd35;
+}
+
+.brand-left{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+
 .brand-icon{
- width:43px;height:43px;min-width:43px;border-radius:14px;
- display:grid;place-items:center;font-weight:900;font-size:19px;
- color:#171b20;background:linear-gradient(145deg,#f2dfb5,#b18c4e);
- box-shadow:0 0 20px #c6a66a35;
+ width:48px;
+ height:48px;
+ min-width:48px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-weight:900;
+ font-size:22px;
+ color:#101827;
+ background:linear-gradient(145deg,#fff0a8,#e6a927 65%,#a86c12);
+ box-shadow:0 0 20px #e8ad343d;
 }
-.brand-name{font-size:20px;letter-spacing:3px;font-weight:900}
-.brand-tag{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-.brand-status{font-size:11px;color:#b9d7c2}
+
+.brand-name{
+ font-size:22px;
+ letter-spacing:3px;
+ font-weight:900;
+ color:#ffdc78;
+}
+
+.brand-tag{
+ font-size:10px;
+ color:#c5cede;
+ letter-spacing:1.5px;
+}
+
+.brand-status{
+ font-size:12px;
+ color:#d7e7e0;
+ position:relative;
+ z-index:1;
+}
+
+/* PREMIUM WELCOME BANNER */
 .hero{
- padding:24px 19px;border-radius:20px;margin-top:16px;
- background:linear-gradient(120deg,#263748,#26302f 65%,#473d2c);
- border:1px solid #766448;box-shadow:0 12px 30px #0004;
+ position:relative;
+ overflow:hidden;
+ padding:26px 20px;
+ min-height:190px;
+ border-radius:22px;
+ margin-top:17px;
+ background:
+ radial-gradient(circle at 88% 55%,#b77b22 0,transparent 2%),
+ radial-gradient(ellipse at 90% 55%,#75501c 0,transparent 28%),
+ radial-gradient(ellipse at 85% 50%,#18345d 0,transparent 48%),
+ linear-gradient(115deg,#0d1b31,#10213d 65%,#111a2a);
+ border:1px solid #d5aa51;
+ box-shadow:0 8px 28px #0008,0 0 16px #d9a52d35;
 }
-.hero h2{font-size:25px;margin-bottom:8px}
-.section-title{margin:24px 2px 12px;color:var(--gold2)}
-.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:185px;
+ height:185px;
+ right:-38px;
+ top:8px;
+ border-radius:50%;
+ border:2px solid #e7b84e;
+ box-shadow:
+ 0 0 12px #f5bb3d,
+ inset 0 0 18px #e8ac35;
+ background:
+ radial-gradient(circle at 35% 35%,#fff3b5 0 1px,transparent 3px),
+ radial-gradient(circle at 65% 60%,#ffcf61 0 2px,transparent 4px),
+ repeating-radial-gradient(circle at center,transparent 0 17px,#d49b37 18px 19px,transparent 20px 28px),
+ radial-gradient(circle at center,#6c4a20 0,#172b48 58%,#071327 72%);
+ opacity:.75;
+}
+
+.hero>*{position:relative;z-index:1;max-width:78%}
+.hero .small{letter-spacing:1.5px}
+.hero h2{
+ font-size:27px;
+ line-height:1.2;
+ color:#fff;
+ margin:20px 0 12px;
+}
+.hero h2:after{
+ content:"";
+ display:block;
+ width:100px;
+ height:2px;
+ margin-top:13px;
+ background:linear-gradient(90deg,#ffe18a,transparent);
+}
+.hero .muted{font-size:16px;color:#e0e6f1}
+
+/* SECTION HEADING */
+.section-title{
+ margin:27px 2px 14px;
+ color:#f6f7ff;
+ font-size:23px;
+ padding-left:13px;
+ border-left:5px solid #f0b638;
+}
+
+/* HOME FEATURE CARDS */
+.home-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
 .home-card{
- min-height:150px;padding:17px;border-radius:18px;
- border:1px solid #566171;
- background:linear-gradient(145deg,#253342,#17222e);
- box-shadow:0 9px 22px #0004;cursor:pointer;
+ position:relative;
+ overflow:hidden;
+ min-height:165px;
+ padding:16px;
+ border-radius:21px;
+ border:1px solid #536784;
+ background:
+ radial-gradient(ellipse at 90% 20%,#1d4778 0,transparent 45%),
+ linear-gradient(145deg,#172d4d,#0b172b);
+ box-shadow:0 8px 22px #0008;
+ cursor:pointer;
  transition:.2s;
 }
+
+.home-card:before{
+ content:"";
+ position:absolute;
+ width:125px;
+ height:125px;
+ right:-42px;
+ top:12px;
+ border-radius:50%;
+ border:1px solid #d8a83f66;
+ background:radial-gradient(circle,#d9a73a25,transparent 68%);
+}
+
+.home-card:after{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:3px;
+ right:-18px;
+ bottom:12px;
+ transform:rotate(-35deg);
+ background:linear-gradient(90deg,transparent,#e9ae36,transparent);
+ box-shadow:0 0 12px #e9ae36;
+}
+
 .home-card:active{transform:scale(.98)}
-.home-card .symbol{font-size:30px;margin-bottom:14px}
-.home-card strong{font-size:16px;color:#f0d9a4}
-.home-card p{font-size:12px;line-height:1.5;color:#b4bec8;margin-bottom:0}
-.home-card.gold{background:linear-gradient(145deg,#51442e,#252a2c);border-color:#92794c}
+
+.home-card .symbol{
+ position:relative;
+ z-index:1;
+ font-size:24px;
+ width:51px;
+ height:51px;
+ display:grid;
+ place-items:center;
+ margin-bottom:12px;
+ border-radius:50%;
+ border:1px solid #e7bd62;
+ background:linear-gradient(145deg,#233b5d,#0d1930);
+ box-shadow:0 0 12px #e6ae3430;
+}
+
+.home-card strong{
+ position:relative;
+ z-index:1;
+ display:block;
+ font-size:17px;
+ color:#fff;
+}
+
+.home-card p{
+ position:relative;
+ z-index:1;
+ font-size:13px;
+ line-height:1.5;
+ color:#c3cede;
+ margin-bottom:0;
+ max-width:90%;
+}
+
+.home-card.gold{
+ border-color:#c39b4e;
+ background:
+ radial-gradient(ellipse at 90% 20%,#4a3b25 0,transparent 48%),
+ linear-gradient(145deg,#192d4a,#111a2b);
+}
+
+/* OWNER DASHBOARD */
+.owner-ai-card{
+ position:relative;
+ overflow:hidden;
+ border:1px solid #e2b64f;
+ background:
+ linear-gradient(120deg,#192b49,#0b1629 65%,#182d4d);
+ box-shadow:0 8px 25px #0008,0 0 14px #dca83325;
+}
+
+.owner-ai-card:after{
+ content:"";
+ position:absolute;
+ width:110px;
+ height:110px;
+ right:-25px;
+ top:-35px;
+ transform:rotate(45deg);
+ border:1px solid #e9b644;
+ background:linear-gradient(135deg,#e7ae3525,transparent);
+ pointer-events:none;
+}
+
+.ai-agent-grid{display:grid;grid-template-columns:1fr;gap:9px}
+
+.ai-agent-button{
+ margin:0;
+ text-align:left;
+ color:#f4f1e9;
+ background:linear-gradient(120deg,#1b3557,#101c31);
+ border:1px solid #536985;
+ box-shadow:none;
+}
+
+.ai-agent-button.selected{
+ border:2px solid var(--gold);
+ background:linear-gradient(120deg,#51401e,#1b2d49);
+}
+
+.ai-chat-box{
+ height:320px;
+ overflow-y:auto;
+ padding:12px;
+ border:1px solid #405574;
+ border-radius:13px;
+ background:#071222;
+ margin-top:12px;
+}
+
+.ai-bubble{
+ max-width:92%;
+ padding:11px 13px;
+ border-radius:13px;
+ margin:9px 0;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.5;
+ font-size:14px;
+}
+
+.ai-bubble.user{
+ margin-left:auto;
+ background:#59451e;
+ color:#fff0ce;
+ border:1px solid #c49b4a;
+}
+
+.ai-bubble.bot{
+ margin-right:auto;
+ background:#1c304d;
+ color:#f4f1e9;
+ border:1px solid #465d7a;
+}
+
+.ai-input-row{display:flex;gap:8px;align-items:center}
+.ai-input-row input{flex:1;min-width:0}
+.ai-input-row button{width:82px;flex-shrink:0}
+.ai-status{min-height:20px}
+
+/* PAGES */
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
-@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+@keyframes fade{
+ from{opacity:.5;transform:translateY(5px)}
+ to{opacity:1;transform:none}
+}
+
 .page-head{
- display:flex;align-items:center;gap:12px;margin:18px 0 12px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:18px 0 12px;
 }
+
 .page-head h2{flex:1;margin:0}
+
 .back{
- width:auto;margin:0;padding:10px 14px;color:white;
- background:#344252;border:1px solid #586575;
+ width:auto;
+ margin:0;
+ padding:10px 14px;
+ color:white;
+ background:#233752;
+ border:1px solid #526987;
 }
+
+/* PREMIUM BOTTOM NAVIGATION */
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:1000;
- display:none;grid-template-columns:repeat(4,1fr);
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:1000;
+ display:none;
+ grid-template-columns:repeat(4,1fr);
  padding:9px 7px calc(9px + env(safe-area-inset-bottom));
- background:#101720f2;backdrop-filter:blur(18px);
- border-top:1px solid #46515e;
- box-shadow:0 -8px 25px #0006;
+ background:linear-gradient(110deg,#071222f7,#111e34f7);
+ backdrop-filter:blur(18px);
+ border-top:1px solid #53627b;
+ box-shadow:0 -8px 25px #0009;
 }
+
 .nav-item{
- border:0;background:transparent;box-shadow:none;color:#9ca8b5;
- margin:0;padding:7px 2px;border-radius:10px;
- display:flex;flex-direction:column;align-items:center;gap:4px;
- font-size:11px;font-weight:600;
+ border:0;
+ background:transparent;
+ box-shadow:none;
+ color:#aab6c9;
+ margin:0;
+ padding:8px 2px;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ font-size:12px;
+ font-weight:600;
 }
-.nav-item .nav-icon{font-size:20px}
-.nav-item.active{color:var(--gold2);background:#c4a66a18}
+
+.nav-item .nav-icon{font-size:21px}
+
+.nav-item.active{
+ color:#ffe18a;
+ background:linear-gradient(145deg,#60451d,#2c2b29);
+ border:1px solid #d7a83f;
+ box-shadow:0 0 15px #e5ac343d;
+}
+
+/* CHAT AND MEMBER CARDS */
 .list-card,.message,.private-message,.member{
- background:linear-gradient(120deg,#243342,#192531);
- border:1px solid #3c4b5b;border-radius:14px;
- padding:13px;margin:10px 0;overflow-wrap:anywhere;
+ background:linear-gradient(120deg,#1c304b,#101d31);
+ border:1px solid #3c5270;
+ border-radius:14px;
+ padding:13px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
 }
+
 .message strong,.private-message strong{color:var(--gold2)}
+
 #messages,.room-messages{
- height:48vh;min-height:260px;max-height:500px;overflow-y:auto;
- background:#0c141e;border:1px solid #344354;border-radius:14px;padding:12px;
+ height:48vh;
+ min-height:260px;
+ max-height:500px;
+ overflow-y:auto;
+ background:#071222;
+ border:1px solid #405574;
+ border-radius:14px;
+ padding:12px;
 }
+
 .send-row{display:flex;gap:8px;align-items:center}
 .send-row input{flex:1;min-width:0}
 .send-row button{width:95px;flex-shrink:0}
+
 .avatar{
- width:44px;height:44px;min-width:44px;border-radius:50%;
- display:grid;place-items:center;color:#171b20;font-weight:bold;
- background:linear-gradient(145deg,#f0d9a4,#a98549);
+ width:44px;
+ height:44px;
+ min-width:44px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ color:#171b20;
+ font-weight:bold;
+ background:linear-gradient(145deg,#ffe18a,#bd8420);
 }
+
 .member{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .member-info{flex:1;min-width:120px}
 .member button{width:auto;padding:10px;margin:0}
 .online{color:#55df9a}
 .offline{color:#aab4c0}
+
+/* FULL SCREEN ROOMS */
 .room-screen{
- display:none;position:fixed;inset:0;z-index:2000;overflow-y:auto;
- background:linear-gradient(145deg,#111c29,#090f17);
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ overflow-y:auto;
+ background:linear-gradient(145deg,#101f37,#050d1b);
  padding-bottom:30px;
 }
+
 .room-wrap{width:min(850px,100%);margin:auto;padding:12px}
+
 .room-header{
- position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;
- padding:12px;background:#111b27ee;backdrop-filter:blur(15px);
- border-bottom:1px solid #46515e;
+ position:sticky;
+ top:0;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ background:#0c192cf2;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #465b78;
 }
+
 .room-header button{width:auto;margin:0}
 .room-heading{flex:1;min-width:0}
 .room-heading h2{margin:0;font-size:18px}
 .room-heading p{margin:4px 0 0}
+
 #diagnostics{
- background:#101923;padding:12px;border-radius:10px;
- white-space:pre-wrap;overflow-wrap:anywhere;
- font-size:12px;color:#c6d4df;line-height:1.6;
-}
-.game-hero{
- padding:20px;border-radius:18px;
- background:linear-gradient(120deg,#51442e,#263542);
- border:1px solid #92794c;
+ background:#101923;
+ padding:12px;
+ border-radius:10px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:12px;
+ color:#c6d4df;
+ line-height:1.6;
 }
 
-/* OWNER AI */
-.owner-ai-card{border:1px solid #92794c}
-.ai-agent-grid{display:grid;grid-template-columns:1fr;gap:9px}
-.ai-agent-button{
- margin:0;text-align:left;color:#f4f1e9;
- background:linear-gradient(120deg,#29394a,#182431);
- border:1px solid #667486;box-shadow:none;
+.game-hero{
+ padding:20px;
+ border-radius:18px;
+ background:linear-gradient(120deg,#293c5a,#111c30);
+ border:1px solid #c39b4e;
 }
-.ai-agent-button.selected{
- border:2px solid var(--gold);
- background:linear-gradient(120deg,#51442e,#263542);
-}
-.ai-chat-box{
- height:320px;overflow-y:auto;padding:12px;
- border:1px solid #394b5d;border-radius:13px;
- background:#0c141e;margin-top:12px;
-}
-.ai-bubble{
- max-width:92%;padding:11px 13px;border-radius:13px;
- margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;
- line-height:1.5;font-size:14px;
-}
-.ai-bubble.user{
- margin-left:auto;background:#51442e;color:#fff0ce;
- border:1px solid #92794c;
-}
-.ai-bubble.bot{
- margin-right:auto;background:#243342;color:#f4f1e9;
- border:1px solid #46596c;
-}
-.ai-input-row{display:flex;gap:8px;align-items:center}
-.ai-input-row input{flex:1;min-width:0}
-.ai-input-row button{width:82px;flex-shrink:0}
-.ai-status{min-height:20px}
+
 .live-preview{width:100%;max-height:300px;background:#000;border-radius:12px}
+
 @media(max-width:430px){
- .container{padding:11px}.home-grid{gap:9px}
- .home-card{padding:13px;min-height:140px}
- .brand-name{font-size:18px}
+ .container{padding:11px}
+ .home-grid{gap:10px}
+ .home-card{padding:13px;min-height:150px}
+ .home-card .symbol{width:46px;height:46px;font-size:22px}
+ .home-card strong{font-size:16px}
+ .home-card p{font-size:12px}
+ .brand-name{font-size:20px}
+ .brand-icon{width:46px;height:46px;min-width:46px}
+ .hero{min-height:185px;padding:23px 17px}
+ .hero h2{font-size:24px}
+ .hero:after{width:150px;height:150px;right:-48px;top:20px}
  .send-row button{width:78px;padding:13px 5px}
  .ai-input-row button{width:72px;padding:13px 5px}
 }
-</style>
-</head>
-
-<body>
-<main class="container">
-
-<section id="loginPanel" class="panel">
- <div class="brandbar">
-  <div class="brand-left">
-   <div class="brand-icon">Z</div>
-   <div><div class="brand-name">ZENVIX</div><div class="brand-tag">YOUR WORLD. YOUR SPACE.</div></div>
-  </div>
-  <span class="brand-status">● ONLINE</span>
- </div>
- <h2 style="margin-top:25px">Welcome to ZENVIX</h2>
- <p class="small">Connect with people around the world.</p>
- <input id="displayName" maxlength="50" placeholder="Enter your name">
- <button id="guestButton">Continue as Guest</button>
- <button id="googleButton" class="google">Continue with Google</button>
- <p id="loginStatus" class="small"></p>
- <details style="margin-top:20px">
-  <summary class="small">Login Diagnostics</summary>
-  <div id="diagnostics">ZENVIX starting...</div>
- </details>
-</section>
-
-<section id="appPanel">
- <div class="brandbar">
-  <div class="brand-left">
-   <div class="brand-icon">Z</div>
-   <div><div class="brand-name">ZENVIX</div><div class="brand-tag">CONNECT • SHARE • PLAY</div></div>
-  </div>
-  <span class="brand-status">● ACTIVE</span>
- </div>
-
- <section id="homePage" class="page active">
-  <div class="hero">
-   <p class="small">WELCOME TO YOUR WORLD</p>
-   <h2 id="homeGreeting">Welcome to ZENVIX</h2>
-   <p class="muted">Your world. Your people. Your space.</p>
-  </div>
-  <h3 class="section-title">Explore ZENVIX</h3>
-  <div class="home-grid">
-   <div class="home-card gold" onclick="openFeature('gamingPage')">
-    <div class="symbol">🎮</div><strong>Gaming Live</strong>
-    <p>Gaming streams and live sessions</p>
-   </div>
-   <div class="home-card" onclick="openFeature('worldPage')">
-    <div class="symbol">🌍</div><strong>World Chat</strong>
-    <p>Meet and chat with people worldwide</p>
-   </div>
-   <div class="home-card" onclick="openFeature('communityPage')">
-    <div class="symbol">💬</div><strong>Community</strong>
-    <p>Join the public community conversation</p>
-   </div>
-   <div class="home-card gold" onclick="openFeature('liveRoomsPage')">
-    <div class="symbol">📹</div><strong>Live Rooms</strong>
-    <p>Audio and video rooms with multiple people</p>
-   </div>
-  </div>
-
-  <div id="ownerDashboard"></div>
-  <p id="homeStatus" class="small"></p>
- </section>
-
- <section id="inboxPage" class="page">
-  <div class="page-head"><h2>✉ Inbox</h2></div>
-  <p class="small">Your private conversations.</p>
-  <div id="privateInbox"></div>
-  <h3 class="section-title">People on ZENVIX</h3>
-  <div id="membersPanel"></div>
- </section>
-
- <section id="groupsPage" class="page">
-  <div class="page-head"><h2>👥 Groups</h2></div>
-  <div id="groupsArea"></div>
- </section>
-
- <section id="profilePage" class="page">
-  <div class="page-head"><h2>👤 My Profile</h2></div>
-  <div id="profileCard"></div>
-  <div class="card">
-   <h3>Account</h3>
-   <p id="profileEmail" class="small"></p>
-   <p id="profileUid" class="small"></p>
-   <button id="logoutButton" class="danger">Logout</button>
-  </div>
- </section>
-
- <section id="gamingPage" class="page">
-  <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>Gaming Live</h2></div>
-  <div id="gamingArea"></div>
- </section>
-
- <section id="worldPage" class="page">
-  <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>World Chat</h2></div>
-  <div class="card">
-   <h3>🌍 World Chat</h3>
-   <p class="small">Talk with ZENVIX members around the world.</p>
-   <div id="worldMessages"></div>
-   <div class="send-row">
-    <input id="worldInput" maxlength="2000" placeholder="Write a message...">
-    <button id="worldSend">Send</button>
-   </div>
-   <p id="worldStatus" class="small"></p>
-  </div>
- </section>
-
- <section id="communityPage" class="page">
-  <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>Community</h2></div>
-  <div class="card">
-   <h3>💬 Public Community</h3>
-   <div id="messages"></div>
-   <div class="send-row">
-    <input id="messageInput" maxlength="2000" placeholder="Write a message...">
-    <button id="sendButton">Send</button>
-   </div>
-   <p id="chatStatus" class="small"></p>
-  </div>
- </section>
-
- <section id="liveRoomsPage" class="page">
-  <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>Live Rooms</h2></div>
-  <div class="game-hero">
-   <h2>📹 ZENVIX LIVE ROOMS</h2>
-   <p>Meet people face-to-face. Talk using audio or video.</p>
-   <p class="small">Multi-person audio/video calling is planned for this room system.</p>
-  </div>
-  <div class="card">
-   <h3>Create or Join a Live Room</h3>
-   <input id="liveRoomName" maxlength="50" placeholder="Enter room name">
-   <button id="createLiveRoom">＋ Create Live Room</button>
-   <input id="liveRoomCode" placeholder="Enter room ID">
-   <button id="joinLiveRoom">Join Room</button>
-   <p id="liveRoomStatus" class="small"></p>
-   <div id="liveRoomList"></div>
-  </div>
-  <div class="card">
-   <h3>Audio & Video Calling</h3>
-   <p class="small">The room interface is prepared, but actual multi-person calling still needs WebRTC peer connections and Firebase signaling rules. Calling controls are not activated yet.</p>
-   <button disabled>🎥 Start Video Call — Setup Required</button>
-   <button disabled>🎙 Start Audio Call — Setup Required</button>
-  </div>
- </section>
-
- <p id="status" class="small"></p>
-</section>
-</main>
-
-<nav class="bottom-nav" id="bottomNav">
- <button class="nav-item active" data-page="homePage"><span class="nav-icon">⌂</span>Home</button>
- <button class="nav-item" data-page="inboxPage"><span class="nav-icon">✉</span>Inbox</button>
- <button class="nav-item" data-page="groupsPage"><span class="nav-icon">♧</span>Groups</button>
- <button class="nav-item" data-page="profilePage"><span class="nav-icon">◉</span>Profile</button>
-</nav>
-
-<section id="groupRoomPage" class="room-screen">
- <div class="room-header">
-  <button class="back" id="groupBack">← Back</button>
-  <div class="room-heading"><h2 id="groupRoomTitle">Group Room</h2><p class="small">ZENVIX GROUP</p></div>
-  <span>👥</span>
- </div>
- <div class="room-wrap">
-  <div class="room-card"><h3>Group Members</h3><div id="groupRoomMembers"></div><p id="groupMembersStatus" class="small"></p></div>
-  <div class="room-card">
-   <h3>Group Conversation</h3><div id="groupRoomMessages" class="room-messages"></div>
-   <div class="send-row"><input id="groupRoomInput" maxlength="500" placeholder="Write a message..."><button id="groupRoomSend">Send</button></div>
-   <p id="groupRoomStatus" class="small"></p>
-  </div>
- </div>
-</section>
-
-<section id="privateRoomPage" class="room-screen">
- <div class="room-header">
-  <button class="back" id="privateBack">← Back</button>
-  <div class="room-heading"><h2 id="privateRoomTitle">Private Chat</h2><p class="small">PRIVATE CONVERSATION</p></div>
-  <span>🔒</span>
- </div>
- <div class="room-wrap">
-  <div class="room-card">
-   <div id="privateRoomMessages" class="room-messages"></div>
-   <div class="send-row"><input id="privateRoomInput" maxlength="2000" placeholder="Write a message..."><button id="privateRoomSend">Send</button></div>
-   <p id="privateRoomStatus" class="small"></p>
-  </div>
- </div>
-</section>
-
-<script>
-const $=id=>document.getElementById(id);
-let auth=null,db=null,currentUser=null,currentName="";
-let messagesQuery=null,worldQuery=null,groupListRef=null;
-let privateInboxRef=null,privateMessagesRef=null,activePrivateChatId=null;
-let groupMessagesRef=null,activeGroupId=null,groupRoomOpen=false;
-let profileRef=null,membersRef=null,gamingRef=null,gamingListener=null;
-let localStream=null,activeStreamId=null;
-
-const OWNER_UID="0ludLj5SwNbJtahIdrcxl4pY2Op2";
-const AI_BACKEND_URL="https://zenvix-ai-backend-v2.minevirk509.workers.dev";
-
-let selectedOwnerAgent="group-manager";
-let ownerAISending=false;
-
-function isOwner(){
- return !!currentUser&&!currentUser.isAnonymous&&currentUser.uid===OWNER_UID;
-}
-function diagnostic(message){
- const box=$("diagnostics");if(box)box.textContent+="\n"+message;
-}
-function showError(id,error){
- const message=error&&error.message?error.message:String(error);
- if($(id))$(id).textContent="Error: "+message;
- diagnostic("ERROR: "+message);
-}
-function loadScript(url){
- return new Promise((resolve,reject)=>{
-  const s=document.createElement("script");s.src=url;s.async=true;
-  s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Firebase."));
-  document.head.appendChild(s);
- });
-}
-function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- if($(page))$(page).classList.add("active");
- document.querySelectorAll(".nav-item").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===page);
- });
- $("bottomNav").style.display="grid";
- window.scrollTo(0,0);
-}
-function openFeature(page){showPage(page)}
-document.querySelectorAll(".nav-item").forEach(button=>{
- button.onclick=()=>showPage(button.dataset.page);
-});
-
-$("guestButton").onclick=async()=>{
- const name=$("displayName").value.trim();
- if(!name){$("loginStatus").textContent="Please enter your name.";return}
- if(!auth){$("loginStatus").textContent="Firebase is loading.";return}
- $("guestButton").disabled=true;
- try{localStorage.setItem("zenvixGuestName",name);await auth.signInAnonymously()}
- catch(e){showError("loginStatus",e)}
- finally{$("guestButton").disabled=false}
-};
-$("googleButton").onclick=async()=>{
- if(!auth)return;
- $("googleButton").disabled=true;
- try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  await auth.signInWithPopup(provider);
- }catch(e){showError("loginStatus",e)}
- finally{$("googleButton").disabled=false}
-};
-
-async function initializeZenvix(){
- try{
-  diagnostic("Loading Firebase...");
-  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
-  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
-  const config={
-   apiKey:"AIzaSyCIgG9MMxLlvuMM9MavvMTrAQPuYZ6a2Ds",
-   authDomain:"livechat2026-51a85.firebaseapp.com",
-   databaseURL:"https://livechat2026-51a85-default-rtdb.asia-southeast1.firebasedatabase.app",
-   projectId:"livechat2026-51a85",
-   storageBucket:"livechat2026-51a85.firebasestorage.app",
-   messagingSenderId:"467836802450",
-   appId:"1:467836802450:web:c9c48f316fcf3bf4d4dd4b",
-   measurementId:"G-LXL179GDDP"
-  };
-  if(!firebase.apps.length)firebase.initializeApp(config);
-  auth=firebase.auth();db=firebase.database();
-  diagnostic("Firebase connected.");
-  auth.onAuthStateChanged(handleAuthState,e=>showError("loginStatus",e));
- }catch(e){showError("loginStatus",e)}
-}
-function showLogin(){
- $("loginPanel").style.display="block";$("appPanel").style.display="none";
- $("bottomNav").style.display="none";
-}
-function showApp(){
- $("loginPanel").style.display="none";$("appPanel").style.display="block";
- $("bottomNav").style.display="grid";showPage("homePage");
-}
-async function handleAuthState(user){
- stopMessages();stopWorldChat();stopPrivateChat();stopGamingListener();
- closeGroupRoom();closePrivateRoom();
- if(!user){
-  currentUser=null;currentName="";showLogin();return;
- }
- currentUser=user;
- currentName=user.isAnonymous?
-  localStorage.getItem("zenvixGuestName")||"Guest":
-  user.displayName||"Zenvix Member";
- showApp();
- $("homeGreeting").textContent="Welcome, "+currentName;
- $("profileEmail").textContent="Email: "+(user.email||"Guest Account");
- $("profileUid").textContent="Account ID: "+user.uid;
- $("status").textContent="Connecting to ZENVIX...";
- try{
-  await db.ref("users/"+user.uid).update({
-   uid:user.uid,name:currentName,
-   updatedAt:firebase.database.ServerValue.TIMESTAMP
-  });
-  $("status").textContent="Connected to ZENVIX.";
-  buildOwnerDashboard();startProfile(user);startPresence(user);
-  startMessages();startWorldChat();startGroups();
-  startPrivateInbox();startMembers();startGaming();
- }catch(e){showError("status",e)}
-}
-
-/* OWNER AREA AND THREE PRIVATE AI AGENTS */
-function buildOwnerDashboard(){
- const panel=$("ownerDashboard");
- if(!isOwner()){panel.innerHTML="";return}
-
- panel.innerHTML=`
- <div class="card owner-ai-card">
-  <span class="small">AUTHORIZED OWNER ONLY</span>
-  <h3>👑 ZENVIX OWNER DASHBOARD</h3>
-  <p class="small">Your private AI assistants. Only the authorized owner account can open this area.</p>
-  <button id="ownerAIButton">Open Private Owner AI Room</button>
-
-  <div id="ownerAIBox" style="display:none">
-   <h3 class="section-title">Your Three AI Assistants</h3>
-   <div class="ai-agent-grid">
-    <button class="ai-agent-button selected" data-agent="group-manager">
-     👥 Group Manager AI
-     <div class="small">Group and member management guidance</div>
-    </button>
-    <button class="ai-agent-button" data-agent="investment">
-     📊 Investment AI
-     <div class="small">Investment analysis and risk guidance</div>
-    </button>
-    <button class="ai-agent-button" data-agent="personal-owner">
-     👑 Personal Owner AI
-     <div class="small">Private app management assistant</div>
-    </button>
-   </div>
-
-   <div class="card">
-    <h3 id="ownerAIChatTitle">👥 Group Manager AI</h3>
-    <p class="small">You are chatting privately with your selected ZENVIX AI assistant.</p>
-    <div id="ownerAIChat" class="ai-chat-box">
-     <div class="ai-bubble bot">Assalam-o-Alaikum! I am your ZENVIX AI assistant. Send me a message to begin.</div>
-    </div>
-    <div class="ai-input-row">
-     <input id="ownerAIInput" maxlength="5000" placeholder="Write your message...">
-     <button id="ownerAISend">Send</button>
-    </div>
-    <p id="ownerAIStatus" class="small ai-status">AI connection is ready for testing.</p>
-   </div>
-  </div>
- </div>`;
-
- $("ownerAIButton").onclick=()=>{
-  const box=$("ownerAIBox");
-  box.style.display=box.style.display==="none"?"block":"none";
- };
-
- document.querySelectorAll(".ai-agent-button").forEach(button=>{
-  button.onclick=()=>selectOwnerAgent(button.dataset.agent);
- });
-
- $("ownerAISend").onclick=sendOwnerAIMessage;
- $("ownerAIInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey){
-   e.preventDefault();sendOwnerAIMessage();
-  }
- });
-}
-
-function selectOwnerAgent(agent){
- if(!isOwner())return;
- const names={
-  "group-manager":"👥 Group Manager AI",
-  "investment":"📊 Investment AI",
-  "personal-owner":"👑 Personal Owner AI"
- };
- if(!names[agent])return;
- selectedOwnerAgent=agent;
- document.querySelectorAll(".ai-agent-button").forEach(button=>{
-  button.classList.toggle("selected",button.dataset.agent===agent);
- });
- $("ownerAIChatTitle").textContent=names[agent];
- $("ownerAIChat").innerHTML=
-  '<div class="ai-bubble bot">You are now chatting with '+escapeText(names[agent])+'. How can I help you?</div>';
- $("ownerAIStatus").textContent="Selected: "+names[agent];
-}
-
-function addOwnerAIMessage(text,type){
- const box=$("ownerAIChat");
- if(!box)return;
- const bubble=document.createElement("div");
- bubble.className="ai-bubble "+type;
- bubble.textContent=text;
- box.appendChild(bubble);
- box.scrollTop=box.scrollHeight;
-}
-
-async function sendOwnerAIMessage(){
- if(!isOwner()){
-  $("ownerAIStatus").textContent="Owner access only.";
-  return;
- }
- if(ownerAISending)return;
- const input=$("ownerAIInput");
- const message=input.value.trim();
- if(!message)return;
- if(!currentUser){
-  $("ownerAIStatus").textContent="Please sign in again.";
-  return;
- }
-
- ownerAISending=true;
- $("ownerAISend").disabled=true;
- input.disabled=true;
- addOwnerAIMessage(message,"user");
- input.value="";
- $("ownerAIStatus").textContent="Connecting to your AI assistant...";
-
- try{
-  const idToken=await currentUser.getIdToken();
-  const response=await fetch(AI_BACKEND_URL+"/api/chat",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Authorization":"Bearer "+idToken
-   },
-   body:JSON.stringify({
-    agent:selectedOwnerAgent,
-    message:message
-   })
-  });
-
-  let data={};
-  try{data=await response.json()}catch(e){}
-
-  if(!response.ok||!data.success){
-   throw new Error(data.error||data.details||("AI server error: "+response.status));
-  }
-
-  if(!data.reply)throw new Error("AI returned an empty response.");
-  addOwnerAIMessage(data.reply,"bot");
-  $("ownerAIStatus").textContent="AI connected successfully.";
- }catch(error){
-  addOwnerAIMessage("Sorry, the AI request failed: "+error.message,"bot");
-  $("ownerAIStatus").textContent="Connection error: "+error.message;
- }finally{
-  ownerAISending=false;
-  $("ownerAISend").disabled=false;
-  input.disabled=false;
-  input.focus();
- }
-}
-
-/* PROFILE AND PRESENCE */
-function startProfile(user){
- profileRef=db.ref("publicProfiles/"+user.uid);
- profileRef.on("value",snap=>{
-  const d=snap.val()||{};
-  $("profileCard").innerHTML=`
-   <div class="card">
-    <div class="avatar">${escapeText(currentName.charAt(0).toUpperCase())}</div>
-    <h3>${escapeText(currentName)}</h3>
-    <p class="${d.online?"online":"offline"}">${d.online?"● Online":"● Offline"}</p>
-    <p class="small">${d.lastSeen?"Last seen: "+new Date(d.lastSeen).toLocaleString():"Active on ZENVIX"}</p>
-   </div>`;
- },e=>console.error(e));
-}
-function startPresence(user){
- const ref=db.ref("publicProfiles/"+user.uid);
- db.ref(".info/connected").on("value",snap=>{
-  if(snap.val()!==true)return;
-  ref.onDisconnect().update({online:false,lastSeen:firebase.database.ServerValue.TIMESTAMP})
-   .then(()=>ref.update({displayName:currentName,online:true}))
-   .catch(e=>console.error(e));
- });
-}
-function escapeText(value){
- const d=document.createElement("div");d.textContent=String(value);return d.innerHTML;
-}
-
-/* PUBLIC COMMUNITY */
-function stopMessages(){
- if(messagesQuery)messagesQuery.off();
- messagesQuery=null;
-}
-function startMessages(){
- stopMessages();messagesQuery=db.ref("messages").limitToLast(100);
- messagesQuery.on("value",snap=>{
-  const box=$("messages");box.innerHTML="";
-  snap.forEach(child=>{
-   const m=child.val()||{},item=document.createElement("div");item.className="message";
-   const name=document.createElement("strong");name.textContent=m.name||"Member";
-   const content=document.createElement("div");content.textContent=m.text||"";
-   const time=document.createElement("div");time.className="small";
-   time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
-   item.append(name,content,time);box.appendChild(item);
-  });
-  box.scrollTop=box.scrollHeight;
- },e=>showError("chatStatus",e));
-}
-async function sendPublicMessage(inputId,statusId,path){
- const text=$(inputId).value.trim();if(!text||!currentUser)return;
- try{
-  await db.ref(path).push({
-   uid:currentUser.uid,name:currentName,text,
-   timestamp:firebase.database.ServerValue.TIMESTAMP
-  });
-  $(inputId).value="";$(statusId).textContent="Message sent.";
- }catch(e){showError(statusId,e)}
-}
-$("sendButton").onclick=()=>sendPublicMessage("messageInput","chatStatus","messages");
-$("messageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendPublicMessage("messageInput","chatStatus","messages");
-});
-
-/* WORLD CHAT */
-function stopWorldChat(){if(worldQuery)worldQuery.off();worldQuery=null}
-function startWorldChat(){
- stopWorldChat();worldQuery=db.ref("worldMessages").limitToLast(100);
- worldQuery.on("value",snap=>{
-  const box=$("worldMessages");box.innerHTML="";
-  snap.forEach(child=>{
-   const m=child.val()||{},item=document.createElement("div");item.className="message";
-   const name=document.createElement("strong");name.textContent=m.name||"Member";
-   const content=document.createElement("div");content.textContent=m.text||"";
-   const time=document.createElement("div");time.className="small";
-   time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
-   item.append(name,content,time);box.appendChild(item);
-  });box.scrollTop=box.scrollHeight;
- },e=>showError("worldStatus",e));
-}
-$("worldSend").onclick=()=>sendPublicMessage("worldInput","worldStatus","worldMessages");
-$("worldInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendPublicMessage("worldInput","worldStatus","worldMessages");
-});
-
-/* PRIVATE INBOX */
-function stopPrivateChat(){
- if(privateMessagesRef){privateMessagesRef.off();privateMessagesRef=null}
- activePrivateChatId=null;
-}
-function startPrivateInbox(){
- $("privateInbox").innerHTML='<p id="privateInboxStatus" class="small"></p><div id="privateChatList"></div>';
- if(privateInboxRef)privateInboxRef.off();
- privateInboxRef=db.ref("userChats/"+currentUser.uid);
- privateInboxRef.on("value",async snap=>{
-  const list=$("privateChatList");list.innerHTML="";
-  if(!snap.exists()){list.textContent="No private chats yet. Choose a member below.";return}
-  const ids=[];snap.forEach(c=>ids.push(c.key));
-  for(const id of ids){
-   try{
-    const ms=await db.ref("privateChats/"+id+"/members").once("value");
-    const members=ms.val()||{};
-    const other=Object.keys(members).find(uid=>uid!==currentUser.uid&&members[uid]===true);
-    if(!other)continue;
-    const ps=await db.ref("publicProfiles/"+other).once("value");
-    const name=(ps.val()||{}).displayName||"Zenvix Member";
-    const card=document.createElement("div");card.className="list-card";
-    const title=document.createElement("strong");title.textContent="💬 "+name;
-    const btn=document.createElement("button");btn.textContent="Open Chat";
-    btn.onclick=()=>openPrivateChat(other,name);
-    card.append(title,btn);list.appendChild(card);
-   }catch(e){console.error(e)}
-  }
- },e=>showError("privateInboxStatus",e));
-}
-async function openPrivateChat(otherUid,otherName){
- if(!currentUser||otherUid===currentUser.uid)return;
- const id=[currentUser.uid,otherUid].sort().join("_");
- try{
-  const mref=db.ref("privateChats/"+id+"/members"),existing=await mref.once("value");
-  if(!existing.exists())await mref.set({[currentUser.uid]:true,[otherUid]:true});
-  else{
-   const m=existing.val()||{};
-   if(m[currentUser.uid]!==true||m[otherUid]!==true)throw new Error("Chat members do not match.");
-  }
-  await db.ref("userChats/"+currentUser.uid+"/"+id).set(true);
-  await db.ref("userChats/"+otherUid+"/"+id).set(true);
-  stopPrivateChat();activePrivateChatId=id;
-  $("privateRoomTitle").textContent="🔒 "+otherName;
-  $("privateRoomMessages").innerHTML="";
-  $("privateRoomPage").style.display="block";
-  privateMessagesRef=db.ref("privateChats/"+id+"/messages").limitToLast(100);
-  privateMessagesRef.on("value",snap=>{
-   const box=$("privateRoomMessages");box.innerHTML="";
-   snap.forEach(child=>{
-    const m=child.val()||{},item=document.createElement("div");
-    item.className="private-message";
-    const name=document.createElement("strong");name.textContent=m.uid===currentUser.uid?"You":otherName;
-    const content=document.createElement("div");content.textContent=m.text||"";
-    const time=document.createElement("div");time.className="small";
-    time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
-    item.append(name,content,time);box.appendChild(item);
-   });box.scrollTop=box.scrollHeight;
-  },e=>$("privateRoomStatus").textContent=e.message);
- }catch(e){$("privateInboxStatus").textContent="Private chat error: "+e.message}
-}
-$("privateBack").onclick=closePrivateRoom;
-function closePrivateRoom(){
- stopPrivateChat();$("privateRoomPage").style.display="none";
-}
-async function sendPrivateMessage(){
- const text=$("privateRoomInput").value.trim();
- if(!text||!activePrivateChatId||!currentUser)return;
- try{
-  await db.ref("privateChats/"+activePrivateChatId+"/messages").push({
-   uid:currentUser.uid,name:currentName,text,
-   timestamp:firebase.database.ServerValue.TIMESTAMP
-  });
-  $("privateRoomInput").value="";$("privateRoomStatus").textContent="Sent.";
- }catch(e){showError("privateRoomStatus",e)}
-}
-$("privateRoomSend").onclick=sendPrivateMessage;
-$("privateRoomInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendPrivateMessage();
-});
-
-/* GROUPS */
-function startGroups(){
- $("groupsArea").innerHTML=`
-  <div class="card"><h3>Create a Group</h3>
-   <input id="newGroupName" maxlength="40" placeholder="Group name">
-   <button id="createGroup">＋ Create Group</button>
-  </div>
-  <div class="card"><h3>Join a Group</h3>
-   <input id="joinGroupId" placeholder="Enter Group ID">
-   <button id="joinGroup">Join Group</button>
-  </div>
-  <p id="groupStatus" class="small"></p>
-  <h3 class="section-title">My Groups</h3><div id="groupList"></div>`;
- $("createGroup").onclick=createGroup;$("joinGroup").onclick=joinGroup;
- loadMyGroups();
-}
-function groupStatus(text){if($("groupStatus"))$("groupStatus").textContent=text}
-async function createGroup(){
- const name=$("newGroupName").value.trim();
- if(!name||!currentUser){groupStatus("Enter a group name.");return}
- try{
-  groupStatus("Creating...");
-  const ref=db.ref("groups").push();
-  await ref.set({name,owner:currentUser.uid,createdAt:Date.now(),members:{[currentUser.uid]:true}});
-  await db.ref("userGroups/"+currentUser.uid+"/"+ref.key).set(true);
-  $("newGroupName").value="";groupStatus("Group created. ID: "+ref.key);loadMyGroups();
- }catch(e){groupStatus("Create error: "+e.message)}
-}
-async function joinGroup(){
- const id=$("joinGroupId").value.trim();if(!id)return;
- try{
-  const ref=db.ref("groups/"+id),snap=await ref.once("value");
-  if(!snap.exists()){groupStatus("Group not found.");return}
-  await ref.child("members/"+currentUser.uid).set(true);
-  await db.ref("userGroups/"+currentUser.uid+"/"+id).set(true);
-  $("joinGroupId").value="";groupStatus("Joined group.");loadMyGroups();
- }catch(e){groupStatus("Join error: "+e.message)}
-}
-function loadMyGroups(){
- if(groupListRef)groupListRef.off();
- groupListRef=db.ref("userGroups/"+currentUser.uid);
- groupListRef.on("value",async snap=>{
-  const list=$("groupList");list.innerHTML="";
-  if(!snap.exists()){list.textContent="No groups yet.";return}
-  const ids=[];snap.forEach(c=>ids.push(c.key));
-  for(const id of ids){
-   try{
-    const gs=await db.ref("groups/"+id).once("value");if(!gs.exists())continue;
-    const g=gs.val()||{},card=document.createElement("div");card.className="list-card";
-    const title=document.createElement("strong");title.textContent="👥 "+(g.name||"Group");
-    const label=document.createElement("p");label.className="small";label.textContent="Group ID: "+id;
-    const open=document.createElement("button");open.textContent="Open Group";
-    open.onclick=()=>openGroupRoom(id,g.name||"Group");
-    const copy=document.createElement("button");copy.textContent="Copy Group ID";
-    copy.onclick=async()=>{
-     try{await navigator.clipboard.writeText(id);groupStatus("Group ID copied.")}
-     catch(e){groupStatus("Copy this ID: "+id)}
-    };
-    card.append(title,label,open,copy);list.appendChild(card);
-   }catch(e){console.error(e)}
-  }
- },e=>groupStatus(e.message));
-}
-async function openGroupRoom(id,name){
- closeGroupRoom();activeGroupId=id;groupRoomOpen=true;
- $("groupRoomTitle").textContent="👥 "+name;
- $("groupRoomMessages").innerHTML="";
- $("groupRoomPage").style.display="block";
- $("groupRoomStatus").textContent="Checking membership...";
- try{
-  const check=await db.ref("groups/"+id+"/members/"+currentUser.uid).once("value");
-  if(check.val()!==true)throw new Error("You are not a member of this group.");
-  $("groupRoomStatus").textContent="Connected.";
-  loadGroupMembers(id);
-  groupMessagesRef=db.ref("groups/"+id+"/messages").limitToLast(100);
-  groupMessagesRef.on("value",snap=>{
-   if(!groupRoomOpen||activeGroupId!==id)return;
-   const box=$("groupRoomMessages");box.innerHTML="";
-   snap.forEach(child=>{
-    const m=child.val()||{},item=document.createElement("div");item.className="message";
-    const name=document.createElement("strong");name.textContent=m.name||"Member";
-    const content=document.createElement("div");content.textContent=m.text||"";
-    item.append(name,content);box.appendChild(item);
-   });box.scrollTop=box.scrollHeight;
-  },e=>showError("groupRoomStatus",e));
- }catch(e){showError("groupRoomStatus",e)}
-}
-async function loadGroupMembers(id){
- const box=$("groupRoomMembers");box.innerHTML="";
- try{
-  const snap=await db.ref("groups/"+id+"/members").once("value");
-  const members=snap.val()||{},uids=Object.keys(members).filter(u=>members[u]===true);
-  $("groupMembersStatus").textContent=uids.length+" members";
-  for(const uid of uids){
-   let p={};try{const s=await db.ref("publicProfiles/"+uid).once("value");p=s.val()||{}}catch(e){}
-   const name=p.displayName||(uid===currentUser.uid?currentName:"Zenvix Member");
-   const row=document.createElement("div");row.className="member";
-   const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=name[0].toUpperCase();
-   const label=document.createElement("strong");label.textContent=name;
-   row.append(avatar,label);box.appendChild(row);
-  }
- }catch(e){$("groupMembersStatus").textContent="Member list unavailable: "+e.message}
-}
-async function sendGroupMessage(){
- const text=$("groupRoomInput").value.trim();if(!text||!activeGroupId)return;
- try{
-  const check=await db.ref("groups/"+activeGroupId+"/members/"+currentUser.uid).once("value");
-  if(check.val()!==true)throw new Error("You are not a member.");
-  await db.ref("groups/"+activeGroupId+"/messages").push({
-   uid:currentUser.uid,name:currentName,text,createdAt:Date.now()
-  });
-  $("groupRoomInput").value="";$("groupRoomStatus").textContent="Sent.";
- }catch(e){showError("groupRoomStatus",e)}
-}
-$("groupRoomSend").onclick=sendGroupMessage;
-$("groupRoomInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendGroupMessage();
-});
-function closeGroupRoom(){
- if(groupMessagesRef){groupMessagesRef.off();groupMessagesRef=null}
- activeGroupId=null;groupRoomOpen=false;$("groupRoomPage").style.display="none";
-}
-$("groupBack").onclick=closeGroupRoom;
-
-/* ONLINE MEMBERS */
-function startMembers(){
- if(membersRef)membersRef.off();
- membersRef=db.ref("publicProfiles");
- membersRef.on("value",snap=>{
-  const panel=$("membersPanel");panel.innerHTML="";
-  const data=snap.val()||{};
-  const entries=Object.entries(data).map(([uid,p])=>({
-   uid,name:p.displayName||"Zenvix Member",online:p.online===true
-  })).sort((a,b)=>Number(b.online)-Number(a.online));
-  const count=document.createElement("p");count.className="small";
-  count.textContent=entries.filter(x=>x.online).length+" online • "+entries.length+" members";
-  panel.appendChild(count);
-  entries.forEach(m=>{
-   const row=document.createElement("div");row.className="member";
-   const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=m.name[0].toUpperCase();
-   const info=document.createElement("div");info.className="member-info";
-   const name=document.createElement("strong");name.textContent=m.name;
-   const status=document.createElement("div");status.className="small "+(m.online?"online":"offline");
-   status.textContent=m.online?"● Online":"Offline";
-   info.append(name,status);
-   const button=document.createElement("button");
-   button.textContent=m.uid===currentUser.uid?"You":"Private Message";
-   if(m.uid===currentUser.uid)button.disabled=true;
-   else button.onclick=()=>openPrivateChat(m.uid,m.name);
-   row.append(avatar,info,button);panel.appendChild(row);
-  });
- },e=>panelError("membersPanel",e));
-}
-function panelError(id,e){if($(id))$(id).textContent=e.message}
-
-/* GAMING LIVE */
-function startGaming(){
- $("gamingArea").innerHTML=`
-  <div class="game-hero"><h2>🎮 ZENVIX GAMING LIVE</h2>
-   <p>Share your gaming sessions with the community.</p>
-   <p class="small">PUBG • Free Fire • GTA • Minecraft • Other Games</p>
-  </div>
-  <div class="card">
-   <h3>Start Your Live Session</h3>
-   <select id="gameChoice">
-    <option>PUBG Mobile</option><option>Free Fire</option>
-    <option>GTA 5</option><option>GTA Vice City</option>
-    <option>Minecraft</option><option>Other Game</option>
-   </select>
-   <input id="streamTitle" maxlength="120" placeholder="Live title">
-   <button id="goLiveButton">🔴 Go Live</button>
-   <button id="stopLiveButton" class="danger" disabled>Stop My Live</button>
-   <video id="localPreview" class="live-preview" autoplay muted playsinline style="display:none"></video>
-   <p id="gamingStatus" class="small">Choose a game to start.</p>
-   <p class="small">Screen preview is local only. Viewer broadcasting needs WebRTC setup.</p>
-  </div>
-  <div class="card"><h3>🌍 Watch Live</h3><div id="liveList"></div></div>
-  <div class="card"><h3>🎁 Gifts & Wallet</h3><p class="small">Future feature. Payments and withdrawals are not active.</p></div>
-  <div class="card"><h3>🏆 Tournaments</h3><p class="small">Coming in a future update.</p></div>`;
- $("goLiveButton").onclick=startMyLive;$("stopLiveButton").onclick=stopMyLive;
- gamingRef=db.ref("liveStreams");gamingListener=snap=>renderLiveStreams(snap);
- gamingRef.on("value",gamingListener,e=>showError("gamingStatus",e));
-}
-function stopGamingListener(){
- if(gamingRef&&gamingListener)gamingRef.off("value",gamingListener);
- gamingRef=null;gamingListener=null;
-}
-function renderLiveStreams(snap){
- const list=$("liveList");if(!list)return;list.innerHTML="";
- let count=0;
- snap.forEach(child=>{
-  const s=child.val()||{};if(s.status!=="live")return;count++;
-  const card=document.createElement("div");card.className="list-card";
-  const title=document.createElement("strong");title.textContent="🔴 "+(s.title||"Live Session");
-  const game=document.createElement("p");game.className="small";game.textContent="🎮 "+(s.game||"Game");
-  const owner=document.createElement("p");owner.className="small";owner.textContent="Streamer: "+(s.ownerName||"Member");
-  card.append(title,game,owner);list.appendChild(card);
- });
- if(!count)list.textContent="No live sessions right now.";
-}
-async function startMyLive(){
- if(!currentUser)return;
- const button=$("goLiveButton");button.disabled=true;
- try{
-  if(activeStreamId)throw new Error("You already have a live session.");
-  const game=$("gameChoice").value;
-  const title=$("streamTitle").value.trim()||game+" Live";
-  const ref=db.ref("liveStreams").push();
-  await ref.set({ownerUid:currentUser.uid,ownerName:currentName,game,title,status:"live",createdAt:Date.now()});
-  activeStreamId=ref.key;$("stopLiveButton").disabled=false;
-  $("gamingStatus").textContent="Your live session is listed.";
-  try{
-   if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)throw new Error("Screen sharing not supported.");
-   localStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-   const video=$("localPreview");video.srcObject=localStream;video.style.display="block";
-   localStream.getVideoTracks()[0].addEventListener("ended",stopMyLive);
-   $("gamingStatus").textContent="Local screen preview active. Other viewers cannot see it yet.";
-  }catch(e){$("gamingStatus").textContent="Live listing created. Screen preview unavailable: "+e.message}
- }catch(e){showError("gamingStatus",e)}
- finally{button.disabled=false}
-}
-async function stopMyLive(){
- try{
-  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
-  const video=$("localPreview");if(video){video.srcObject=null;video.style.display="none"}
-  if(activeStreamId&&currentUser)await db.ref("liveStreams/"+activeStreamId).update({status:"ended"});
-  activeStreamId=null;
-  if($("stopLiveButton"))$("stopLiveButton").disabled=true;
-  if($("gamingStatus"))$("gamingStatus").textContent="Live session ended.";
- }catch(e){showError("gamingStatus",e)}
-}
-
-/* LIVE ROOM DIRECTORY */
-async function createLiveRoom(){
- const name=$("liveRoomName").value.trim();
- if(!name){$("liveRoomStatus").textContent="Enter a room name.";return}
- try{
-  const ref=db.ref("liveRooms").push();
-  await ref.set({
-   name,ownerUid:currentUser.uid,ownerName:currentName,
-   createdAt:Date.now(),status:"open"
-  });
-  $("liveRoomName").value="";
-  $("liveRoomStatus").textContent="Room created. Room ID: "+ref.key;
-  $("liveRoomCode").value=ref.key;
-  loadLiveRooms();
- }catch(e){showError("liveRoomStatus",e)}
-}
-async function joinLiveRoom(){
- const id=$("liveRoomCode").value.trim();if(!id)return;
- try{
-  const snap=await db.ref("liveRooms/"+id).once("value");
-  if(!snap.exists())throw new Error("Room not found.");
-  await db.ref("liveRooms/"+id+"/participants/"+currentUser.uid).set({
-   name:currentName,joinedAt:Date.now()
-  });
-  $("liveRoomStatus").textContent="You joined "+(snap.val().name||"the room")+". Room calling setup is still required.";
- }catch(e){showError("liveRoomStatus",e)}
-}
-function loadLiveRooms(){
- db.ref("liveRooms").limitToLast(30).on("value",snap=>{
-  const box=$("liveRoomList");box.innerHTML="<h3>Available Rooms</h3>";
-  let count=0;
-  snap.forEach(child=>{
-   const r=child.val()||{};if(r.status!=="open")return;count++;
-   const card=document.createElement("div");card.className="list-card";
-   const title=document.createElement("strong");title.textContent="📹 "+(r.name||"Live Room");
-   const owner=document.createElement("p");owner.className="small";owner.textContent="Host: "+(r.ownerName||"Member");
-   const btn=document.createElement("button");btn.textContent="Join Room";
-   btn.onclick=()=>{$("liveRoomCode").value=child.key;joinLiveRoom()};
-   card.append(title,owner,btn);box.appendChild(card);
-  });
-  if(!count)box.innerHTML+="<p class='small'>No open rooms yet.</p>";
- },e=>showError("liveRoomStatus",e));
-}
-$("createLiveRoom").onclick=createLiveRoom;
-$("joinLiveRoom").onclick=joinLiveRoom;
-
-/* LOGOUT */
-$("logoutButton").onclick=async()=>{
- if(!auth)return;
- try{
-  await stopMyLive();stopMessages();stopWorldChat();stopPrivateChat();
-  stopGamingListener();closeGroupRoom();closePrivateRoom();
-  if(privateInboxRef)privateInboxRef.off();
-  if(groupListRef)groupListRef.off();
-  if(profileRef)profileRef.off();
-  if(membersRef)membersRef.off();
-  await auth.signOut();currentUser=null;currentName="";
-  $("status").textContent="Logged out.";
- }catch(e){showError("status",e)}
-};
-
-window.addEventListener("error",e=>diagnostic("JavaScript error: "+e.message));
-window.addEventListener("unhandledrejection",e=>diagnostic("Async error: "+String(e.reason)));
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js")
-   .then(()=>console.log("ZENVIX service worker ready"))
-   .catch(e=>console.error(e));
- });
-}
-initializeZenvix();
-</script>
-</body>
-</html>
