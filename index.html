@@ -412,6 +412,79 @@ h2,h3{color:var(--gold2)}
 .ai-status{min-height:20px}
 .live-preview{width:100%;max-height:300px;background:#000;border-radius:12px}
 
+/* PUBLIC COMMUNITY CHAT: FULL-SCREEN VIEW */
+body.community-fullscreen{
+ padding:0;
+ overflow:hidden;
+}
+body.community-fullscreen .container{
+ width:100%;
+ max-width:none;
+ padding:0;
+ margin:0;
+}
+body.community-fullscreen #appPanel>.brandbar{
+ display:none;
+}
+body.community-fullscreen #bottomNav{
+ display:none!important;
+}
+body.community-fullscreen #status{
+ display:none;
+}
+body.community-fullscreen #communityPage{
+ display:flex!important;
+ position:fixed;
+ inset:0;
+ z-index:1500;
+ flex-direction:column;
+ overflow:hidden;
+ padding:0;
+ margin:0;
+ background:linear-gradient(145deg,#080f1d,#0b172b 55%,#060d1a);
+}
+body.community-fullscreen #communityPage .page-head{
+ flex:0 0 auto;
+ margin:0;
+ padding:12px;
+ background:#101d31;
+ border-bottom:1px solid #53647c;
+}
+body.community-fullscreen #communityPage .page-head h2{
+ color:#ffdc7b;
+}
+body.community-fullscreen #communityPage .chat-card{
+ display:flex;
+ flex:1;
+ flex-direction:column;
+ min-height:0;
+ margin:0;
+ padding:10px;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:transparent;
+}
+body.community-fullscreen #communityPage .chat-title{
+ flex:0 0 auto;
+ margin:0 0 8px;
+}
+body.community-fullscreen #communityPage .chat-feed{
+ flex:1 1 auto;
+ width:100%;
+ height:auto;
+ min-height:0;
+ max-height:none;
+}
+body.community-fullscreen #communityPage .chat-composer{
+ flex:0 0 auto;
+ margin-top:8px;
+ margin-bottom:env(safe-area-inset-bottom);
+}
+body.community-fullscreen #communityPage .chat-status{
+ flex:0 0 auto;
+}
+
 @media(max-width:430px){
  .container{padding:11px}
  .home-grid{gap:10px}
@@ -725,10 +798,15 @@ function loadScript(url){
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  if($(page))$(page).classList.add("active");
+
+ const isCommunity=page==="communityPage";
+ document.body.classList.toggle("community-fullscreen",isCommunity);
+
  document.querySelectorAll(".nav-item").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===page);
  });
- $("bottomNav").style.display="grid";
+
+ $("bottomNav").style.display=isCommunity?"none":"grid";
  window.scrollTo(0,0);
 }
 function openFeature(page){showPage(page)}
@@ -860,6 +938,7 @@ async function initializeZenvix(){
  }catch(e){showError("loginStatus",e)}
 }
 function showLogin(){
+ document.body.classList.remove("community-fullscreen");
  $("loginPanel").style.display="block";$("appPanel").style.display="none";
  $("bottomNav").style.display="none";
 }
@@ -1511,4 +1590,4 @@ if("serviceWorker" in navigator){
 initializeZenvix();
 </script>
 </body>
-</html>
+ </html>
