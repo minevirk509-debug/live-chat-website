@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,32 +6,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZENVIX</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#080f1d">
+<meta name="theme-color" content="#10151d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#080f1d;--panel:#111d30;--panel2:#182943;
- --line:#53647c;--gold:#e4b94f;--gold2:#ffe49a;
- --white:#f7f7fb;--muted:#c0c8d6;--red:#d65c65;
+ --bg:#0b1018;--panel:#151e29;--panel2:#1c2937;
+ --line:#354455;--gold:#d7b879;--gold2:#f0d9a4;
+ --white:#f4f1e9;--muted:#a8b1bc;--red:#d65c65;
 }
 body{
  margin:0;min-height:100vh;color:var(--white);
  font-family:Arial,sans-serif;
  background:
- radial-gradient(ellipse at 50% 0%,#172b4b 0,transparent 42%),
- radial-gradient(ellipse at 100% 55%,#152c51 0,transparent 40%),
- linear-gradient(145deg,#050b17,#0b172b 55%,#060d1a);
- padding-bottom:110px;
+ radial-gradient(ellipse at 15% 0%,#293748 0,transparent 38%),
+ radial-gradient(ellipse at 100% 55%,#302b27 0,transparent 35%),
+ linear-gradient(145deg,#090e15,#111a25 55%,#0a1018);
+ padding-bottom:90px;
 }
 button,input,select{font:inherit}
 button{
- width:100%;padding:14px;margin-top:10px;border:1px solid #c49b43;
+ width:100%;padding:14px;margin-top:10px;border:1px solid #b99b60;
  border-radius:12px;color:#171b20;font-weight:bold;cursor:pointer;
- background:linear-gradient(110deg,#d8a832,#ffe79b);
- box-shadow:0 5px 18px #0006;
+ background:linear-gradient(110deg,#c5a76c,#f0d9a4);
+ box-shadow:0 5px 18px #0004;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
 input,select{
@@ -40,9 +41,9 @@ input,select{
 input:focus{outline:2px solid var(--gold)}
 .container{width:min(900px,100%);margin:auto;padding:15px}
 .panel,.card,.room-card{
- background:linear-gradient(145deg,#192a43,#101b2c);
+ background:linear-gradient(145deg,#1b2735,#121b26);
  border:1px solid var(--line);border-radius:19px;padding:17px;
- margin-top:15px;box-shadow:0 12px 30px #0005;
+ margin-top:15px;box-shadow:0 12px 30px #0004;
 }
 h1,h2,h3{margin-top:0}
 h2,h3{color:var(--gold2)}
@@ -53,290 +54,78 @@ h2,h3{color:var(--gold2)}
 .logout,.danger{background:linear-gradient(110deg,#8e3440,#cf5962);color:white;border:0}
 #appPanel{display:none}
 #status,#loginStatus{overflow-wrap:anywhere}
-
-/* ZENVIX PREMIUM GOLD HEADER */
 .brandbar{
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:15px 17px;
- background:linear-gradient(110deg,#101a2b,#14223a 65%,#0b1424);
- border:1px solid #64718a;border-radius:24px;
- box-shadow:0 0 20px #dcae4630,inset 0 0 18px #ffffff08;
- position:relative;overflow:hidden;
+ padding:12px 15px;background:#111a25dd;border:1px solid #394657;
+ border-radius:17px;backdrop-filter:blur(15px);
 }
-.brandbar:after{
- content:"";position:absolute;right:-35px;top:-45px;
- width:55%;height:140px;border:3px solid transparent;
- border-top-color:#f6cf67;border-radius:50%;
- transform:rotate(-17deg);pointer-events:none;
-}
-.brand-left{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.brand-left{display:flex;align-items:center;gap:11px}
 .brand-icon{
- width:62px;height:62px;min-width:62px;border-radius:15px;
- display:grid;place-items:center;font-weight:1000;font-size:34px;
- color:#111827;background:linear-gradient(145deg,#fff0a9,#e7b43c 65%,#9b6b1e);
- box-shadow:0 0 22px #f5c34b65,inset 0 2px 5px #fff9;
- border:1px solid #ffe8a0;
+ width:43px;height:43px;min-width:43px;border-radius:14px;
+ display:grid;place-items:center;font-weight:900;font-size:19px;
+ color:#171b20;background:linear-gradient(145deg,#f2dfb5,#b18c4e);
+ box-shadow:0 0 20px #c6a66a35;
 }
-.brand-name{font-size:27px;letter-spacing:2px;font-weight:900;color:#ffdc7b}
-.brand-tag{font-size:11px;color:#e0e4ed;letter-spacing:2px;margin-top:4px}
-.brand-status{
- font-size:13px;color:#e7edf6;border:1px solid #53647d;
- border-radius:30px;padding:12px 17px;white-space:nowrap;
- background:#0a1425;position:relative;z-index:1;
-}
-.brand-status:first-letter{color:#28e49b}
-
-/* DASHBOARD WELCOME - SLIGHTLY SMALLER */
+.brand-name{font-size:20px;letter-spacing:3px;font-weight:900}
+.brand-tag{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.brand-status{font-size:11px;color:#b9d7c2}
 .hero{
- min-height:205px;padding:23px 19px;border-radius:23px;margin-top:15px;
- position:relative;overflow:hidden;
- background:
- radial-gradient(circle at 83% 50%,#e3a52a30,transparent 34%),
- linear-gradient(110deg,#101d32 0%,#132541 55%,#081326 100%);
- border:1px solid #e4c36c;
- box-shadow:0 0 22px #d7a83b35,inset 0 0 30px #0006;
+ padding:24px 19px;border-radius:20px;margin-top:16px;
+ background:linear-gradient(120deg,#263748,#26302f 65%,#473d2c);
+ border:1px solid #766448;box-shadow:0 12px 30px #0004;
 }
-.hero:before{
- content:"🌍";position:absolute;right:-16px;top:12px;
- font-size:125px;line-height:1;
- opacity:.88;filter:drop-shadow(0 0 15px #e6ad37);
-}
-.hero:after{
- content:"";position:absolute;right:-45px;top:5px;
- width:205px;height:205px;border:2px solid #e7bd5b88;
- border-radius:50%;box-shadow:0 0 28px #e7bd5b55,inset 0 0 25px #e7bd5b44;
- pointer-events:none;
-}
-.hero>*{position:relative;z-index:1;max-width:75%}
-.hero .small{font-size:13px;letter-spacing:2px;color:#dce4f0}
-.hero h2{font-size:clamp(23px,5vw,33px);margin:12px 0;color:#fff}
-.hero h2 span{color:#f5ce69}
-.hero .muted{font-size:16px;color:#e0e5ed}
-.section-title{
- margin:23px 2px 12px;color:#fff;font-size:23px;
- border-left:7px solid #edc15b;padding-left:13px;
-}
-
-/* FOUR DASHBOARD CARDS - SLIGHTLY SMALLER */
+.hero h2{font-size:25px;margin-bottom:8px}
+.section-title{margin:24px 2px 12px;color:var(--gold2)}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .home-card{
- min-height:170px;padding:14px 13px;border-radius:20px;
- border:1px solid #8b9bb2;
- background:
- radial-gradient(ellipse at 85% 18%,#31558c99,transparent 45%),
- linear-gradient(145deg,#1d3456,#0e1b31 70%,#172a45);
- box-shadow:0 8px 22px #0007,inset 0 0 18px #ffffff08;
- cursor:pointer;transition:.2s;position:relative;overflow:hidden;
-}
-.home-card:before{
- content:"";position:absolute;right:-38px;bottom:-65px;
- width:140px;height:140px;border-radius:50%;
- border:2px solid #d7ad4b66;
- box-shadow:0 0 20px #d7ad4b55;
-}
-.home-card:after{
- content:"";position:absolute;right:-35px;bottom:-9px;
- width:105px;height:18px;background:#e6b94d;
- filter:blur(18px);opacity:.65;
+ min-height:150px;padding:17px;border-radius:18px;
+ border:1px solid #566171;
+ background:linear-gradient(145deg,#253342,#17222e);
+ box-shadow:0 9px 22px #0004;cursor:pointer;
+ transition:.2s;
 }
 .home-card:active{transform:scale(.98)}
-.home-card .symbol{
- width:60px;height:60px;border-radius:50%;
- display:grid;place-items:center;font-size:32px;margin-bottom:9px;
- border:1px solid #e5c16a;background:linear-gradient(145deg,#263c5c,#101a2c);
- box-shadow:0 0 15px #e6bd5b30;
- position:relative;z-index:1;
-}
-.home-card strong{
- font-size:18px;color:#fff;display:block;position:relative;z-index:1;
-}
-.home-card p{
- font-size:13px;line-height:1.4;color:#d2d9e5;
- margin:7px 32px 0 0;position:relative;z-index:1;
-}
-.home-card .card-arrow{
- position:absolute;right:12px;bottom:12px;z-index:2;
- width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
- color:#141b28;font-size:23px;font-weight:bold;
- background:linear-gradient(145deg,#ffe69b,#d89d28);
- box-shadow:0 0 14px #edbc4c66;
-}
-.home-card.gold{
- background:
- radial-gradient(ellipse at 85% 18%,#5d4d32aa,transparent 48%),
- linear-gradient(145deg,#26354b,#101a2b 70%,#463a28);
- border-color:#c4a45e;
-}
-
-/* OWNER BANNER */
-#ownerDashboard{margin-top:20px}
-.owner-ai-card{
- border:1px solid #e2bf66!important;
- background:
- linear-gradient(120deg,#1a293f,#101a2c 60%,#243b61)!important;
- box-shadow:0 0 18px #d7ad4b30!important;
-}
-.owner-banner{
- display:flex;align-items:center;gap:15px;position:relative;
- padding:17px 55px 17px 15px;border-radius:22px;
- border:1px solid #d9bb6c;
- background:linear-gradient(120deg,#282b2e,#17253b 70%,#0c172a);
- overflow:hidden;cursor:pointer;
-}
-.owner-banner:after{
- content:"";position:absolute;right:-25px;top:-55px;
- width:110px;height:180px;transform:rotate(38deg);
- background:linear-gradient(90deg,transparent,#e7b64d55,#f5d78c);
-}
-.owner-crown{font-size:48px;filter:drop-shadow(0 0 8px #e6b64d)}
-.owner-banner-text{min-width:0}
-.owner-banner-text .small{letter-spacing:1.5px}
-.owner-banner-text strong{display:block;color:#ffdc7b;font-size:20px;margin-top:5px}
-.owner-banner-arrow{
- position:absolute;right:14px;top:50%;transform:translateY(-50%);
- width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
- color:#111827;background:linear-gradient(145deg,#ffe69b,#d89d28);
- font-size:26px;font-weight:bold;z-index:2;
-}
+.home-card .symbol{font-size:30px;margin-bottom:14px}
+.home-card strong{font-size:16px;color:#f0d9a4}
+.home-card p{font-size:12px;line-height:1.5;color:#b4bec8;margin-bottom:0}
+.home-card.gold{background:linear-gradient(145deg,#51442e,#252a2c);border-color:#92794c}
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
-.page-head{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
+.page-head{
+ display:flex;align-items:center;gap:12px;margin:18px 0 12px;
+}
 .page-head h2{flex:1;margin:0}
 .back{
  width:auto;margin:0;padding:10px 14px;color:white;
  background:#344252;border:1px solid #586575;
 }
-
-/* BOTTOM NAVIGATION */
 .bottom-nav{
  position:fixed;bottom:0;left:0;right:0;z-index:1000;
  display:none;grid-template-columns:repeat(4,1fr);
  padding:9px 7px calc(9px + env(safe-area-inset-bottom));
- background:linear-gradient(110deg,#0a1425f5,#101d31f5);
- backdrop-filter:blur(18px);
- border:1px solid #59677d;border-bottom:0;border-radius:22px 22px 0 0;
- box-shadow:0 -8px 25px #0008;
+ background:#101720f2;backdrop-filter:blur(18px);
+ border-top:1px solid #46515e;
+ box-shadow:0 -8px 25px #0006;
 }
 .nav-item{
- border:0;background:transparent;box-shadow:none;color:#aab6c8;
- margin:0;padding:8px 2px;border-radius:15px;
- display:flex;flex-direction:column;align-items:center;gap:5px;
- font-size:14px;font-weight:600;
+ border:0;background:transparent;box-shadow:none;color:#9ca8b5;
+ margin:0;padding:7px 2px;border-radius:10px;
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ font-size:11px;font-weight:600;
 }
-.nav-item .nav-icon{font-size:27px}
-.nav-item.active{
- color:#ffdc7b;background:linear-gradient(145deg,#6a502a99,#282b31);
- border:1px solid #d9b65c;box-shadow:0 0 15px #d8aa3e55;
-}
-
-/* COMMON CHAT DESIGN */
-.chat-card{
- background:linear-gradient(145deg,#14243a,#0d192a);
- border:1px solid #b18b42;border-radius:19px;
- padding:12px;margin-top:12px;
- box-shadow:0 8px 24px #0005;
-}
-.chat-title{
- display:flex;align-items:center;gap:10px;
- padding:5px 3px 13px;border-bottom:1px solid #465873;
- margin-bottom:12px;
-}
-.chat-title-icon{
- width:43px;height:43px;min-width:43px;
- display:grid;place-items:center;border-radius:50%;
- background:linear-gradient(145deg,#ffe49a,#b8872b);
- color:#101827;font-size:22px;
-}
-.chat-title h3{margin:0;color:#ffdc7b;font-size:18px}
-.chat-title .small{margin-top:3px}
-.chat-feed{
- height:48vh;min-height:260px;max-height:500px;
- overflow-y:auto;padding:12px 8px;
- background:linear-gradient(145deg,#081321,#101e30);
- border:1px solid #354b68;border-radius:14px;
-}
-.chat-line{
- display:flex;align-items:flex-start;gap:9px;
- margin:12px 0;width:100%;
-}
-.chat-line.mine{flex-direction:row-reverse}
-.chat-avatar{
- width:36px;height:36px;min-width:36px;
- border-radius:50%;display:grid;place-items:center;
- background:linear-gradient(145deg,#ffe49a,#a87b32);
- color:#172033;font-weight:bold;font-size:16px;
- border:1px solid #ffe49a;
-}
-.chat-content{max-width:82%;min-width:0}
-.chat-name{
- color:#ffdc7b;font-size:12px;font-weight:bold;
- margin:0 0 5px 3px;overflow-wrap:anywhere;
-}
-.chat-bubble{
- padding:10px 13px;border-radius:5px 15px 15px 15px;
- background:linear-gradient(145deg,#1c4772,#173557);
- color:#f5f7fb;border:1px solid #426b94;
- font-size:14px;line-height:1.5;overflow-wrap:anywhere;
- white-space:pre-wrap;
- box-shadow:0 4px 12px #0004;
-}
-.chat-line.mine .chat-bubble{
- background:linear-gradient(145deg,#70552c,#44351f);
- border-color:#c9a14c;
- border-radius:15px 5px 15px 15px;
-}
-.chat-time{
- color:#aebdce;font-size:10px;
- margin:5px 3px 0;
-}
-.chat-line.mine .chat-name,.chat-line.mine .chat-time{text-align:right}
-.chat-composer{
- margin-top:10px;padding:9px;
- border-radius:15px;background:#101e30;
- border:1px solid #52637b;
-}
-.chat-tools{
- display:flex;align-items:center;gap:8px;
- padding-bottom:8px;border-bottom:1px solid #34465c;
-}
-.chat-tool{
- width:37px;height:37px;min-width:37px;
- padding:0;margin:0;border-radius:50%;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#263d5b,#14243a);
- color:#ffe49a;border:1px solid #8c754a;
- font-size:18px;box-shadow:none;
-}
-.chat-tool:active{transform:scale(.94)}
-.chat-input-row{
- display:flex;align-items:center;gap:7px;margin-top:8px;
-}
-.chat-input-row input{
- flex:1;min-width:0;margin:0;padding:12px;
- border-radius:12px;background:#e9edf1;color:#111820;
- border:1px solid #b18b42;
-}
-.chat-send{
- width:76px;min-width:76px;margin:0;padding:12px 5px;
- border-radius:12px;font-size:13px;
-}
-.chat-status{min-height:18px;margin:7px 3px 0}
-.chat-empty{
- color:#aebdce;text-align:center;padding:25px 8px;
- font-size:13px;
-}
-.chat-file{display:none}
-.chat-attachment{
- max-width:180px;max-height:180px;border-radius:10px;
- display:block;margin-top:5px;
-}
+.nav-item .nav-icon{font-size:20px}
+.nav-item.active{color:var(--gold2);background:#c4a66a18}
 .list-card,.message,.private-message,.member{
  background:linear-gradient(120deg,#243342,#192531);
  border:1px solid #3c4b5b;border-radius:14px;
  padding:13px;margin:10px 0;overflow-wrap:anywhere;
 }
 .message strong,.private-message strong{color:var(--gold2)}
+#messages,.room-messages{
+ height:48vh;min-height:260px;max-height:500px;overflow-y:auto;
+ background:#0c141e;border:1px solid #344354;border-radius:14px;padding:12px;
+}
 .send-row{display:flex;gap:8px;align-items:center}
 .send-row input{flex:1;min-width:0}
 .send-row button{width:95px;flex-shrink:0}
@@ -411,114 +200,12 @@ h2,h3{color:var(--gold2)}
 .ai-input-row button{width:82px;flex-shrink:0}
 .ai-status{min-height:20px}
 .live-preview{width:100%;max-height:300px;background:#000;border-radius:12px}
-
-/* PUBLIC COMMUNITY CHAT: FULL-SCREEN VIEW */
-body.community-fullscreen{
- padding:0;
- overflow:hidden;
-}
-body.community-fullscreen .container{
- width:100%;
- max-width:none;
- padding:0;
- margin:0;
-}
-body.community-fullscreen #appPanel>.brandbar{
- display:none;
-}
-body.community-fullscreen #bottomNav{
- display:none!important;
-}
-body.community-fullscreen #status{
- display:none;
-}
-body.community-fullscreen #communityPage{
- display:flex!important;
- position:fixed;
- inset:0;
- z-index:1500;
- flex-direction:column;
- overflow:hidden;
- padding:0;
- margin:0;
- background:linear-gradient(145deg,#080f1d,#0b172b 55%,#060d1a);
-}
-body.community-fullscreen #communityPage .page-head{
- flex:0 0 auto;
- margin:0;
- padding:12px;
- background:#101d31;
- border-bottom:1px solid #53647c;
-}
-body.community-fullscreen #communityPage .page-head h2{
- color:#ffdc7b;
-}
-body.community-fullscreen #communityPage .chat-card{
- display:flex;
- flex:1;
- flex-direction:column;
- min-height:0;
- margin:0;
- padding:10px;
- border:0;
- border-radius:0;
- box-shadow:none;
- background:transparent;
-}
-body.community-fullscreen #communityPage .chat-title{
- flex:0 0 auto;
- margin:0 0 8px;
-}
-body.community-fullscreen #communityPage .chat-feed{
- flex:1 1 auto;
- width:100%;
- height:auto;
- min-height:0;
- max-height:none;
-}
-body.community-fullscreen #communityPage .chat-composer{
- flex:0 0 auto;
- margin-top:8px;
- margin-bottom:env(safe-area-inset-bottom);
-}
-body.community-fullscreen #communityPage .chat-status{
- flex:0 0 auto;
-}
-
 @media(max-width:430px){
- .container{padding:11px}
- .home-grid{gap:10px}
- .home-card{padding:12px;min-height:155px}
- .home-card .symbol{width:55px;height:55px;font-size:29px}
- .home-card strong{font-size:17px}
- .home-card p{font-size:12px}
- .brand-name{font-size:25px}
- .brand-icon{width:58px;height:58px;min-width:58px}
- .brand-status{font-size:12px;padding:10px 12px}
- .hero{min-height:190px;padding:21px 16px}
- .hero:before{font-size:112px;right:-13px;top:42px}
- .hero:after{width:185px;height:185px;right:-43px;top:25px}
- .hero>*{max-width:80%}
- .hero h2{font-size:26px}
- .hero .muted{font-size:14px}
- .section-title{font-size:21px}
+ .container{padding:11px}.home-grid{gap:9px}
+ .home-card{padding:13px;min-height:140px}
+ .brand-name{font-size:18px}
  .send-row button{width:78px;padding:13px 5px}
  .ai-input-row button{width:72px;padding:13px 5px}
- .chat-content{max-width:82%}
- .chat-feed{height:48vh}
- .chat-tool{width:34px;height:34px;min-width:34px}
- .chat-input-row input{font-size:13px}
-}
-@media(max-width:350px){
- .brand-tag{font-size:9px;letter-spacing:1px}
- .brand-name{font-size:21px}
- .brand-status{font-size:10px;padding:8px}
- .home-card{min-height:145px}
- .home-card strong{font-size:15px}
- .home-card p{font-size:11px}
- .chat-tools{gap:5px}
- .chat-tool{width:31px;height:31px;min-width:31px;font-size:15px}
- .chat-send{width:65px;min-width:65px}
 }
 </style>
 </head>
@@ -561,35 +248,23 @@ body.community-fullscreen #communityPage .chat-status{
    <h2 id="homeGreeting">Welcome to ZENVIX</h2>
    <p class="muted">Your world. Your people. Your space.</p>
   </div>
-
   <h3 class="section-title">Explore ZENVIX</h3>
   <div class="home-grid">
    <div class="home-card gold" onclick="openFeature('gamingPage')">
-    <div class="symbol">🎮</div>
-    <strong>Gaming Live</strong>
+    <div class="symbol">🎮</div><strong>Gaming Live</strong>
     <p>Gaming streams and live sessions</p>
-    <span class="card-arrow">›</span>
    </div>
-
    <div class="home-card" onclick="openFeature('worldPage')">
-    <div class="symbol">🌍</div>
-    <strong>World Chat</strong>
+    <div class="symbol">🌍</div><strong>World Chat</strong>
     <p>Meet and chat with people worldwide</p>
-    <span class="card-arrow">›</span>
    </div>
-
    <div class="home-card" onclick="openFeature('communityPage')">
-    <div class="symbol">👥</div>
-    <strong>Community</strong>
+    <div class="symbol">💬</div><strong>Community</strong>
     <p>Join the public community conversation</p>
-    <span class="card-arrow">›</span>
    </div>
-
    <div class="home-card gold" onclick="openFeature('liveRoomsPage')">
-    <div class="symbol">🎙️</div>
-    <strong>Live Rooms</strong>
+    <div class="symbol">📹</div><strong>Live Rooms</strong>
     <p>Audio and video rooms with multiple people</p>
-    <span class="card-arrow">›</span>
    </div>
   </div>
 
@@ -628,51 +303,28 @@ body.community-fullscreen #communityPage .chat-status{
 
  <section id="worldPage" class="page">
   <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>World Chat</h2></div>
-  <div class="chat-card">
-   <div class="chat-title">
-    <div class="chat-title-icon">🌍</div>
-    <div><h3>World Chat</h3><p class="small">Talk with ZENVIX members around the world.</p></div>
+  <div class="card">
+   <h3>🌍 World Chat</h3>
+   <p class="small">Talk with ZENVIX members around the world.</p>
+   <div id="worldMessages"></div>
+   <div class="send-row">
+    <input id="worldInput" maxlength="2000" placeholder="Write a message...">
+    <button id="worldSend">Send</button>
    </div>
-   <div id="worldMessages" class="chat-feed"></div>
-   <div class="chat-composer">
-    <div class="chat-tools">
-     <button class="chat-tool" onclick="chooseChatFile('worldFile')" title="Gallery">▧</button>
-     <button class="chat-tool" onclick="chooseCamera('worldFile')" title="Camera">📷</button>
-     <button class="chat-tool" onclick="startVoiceInput('worldInput','worldStatus')" title="Microphone">🎙</button>
-     <button class="chat-tool" onclick="chooseChatFile('worldFile')" title="Attach">＋</button>
-     <input class="chat-file" type="file" id="worldFile" accept="image/*" onchange="chatFileSelected(this,'worldStatus')">
-    </div>
-    <div class="chat-input-row">
-     <input id="worldInput" maxlength="2000" placeholder="Write a message...">
-     <button class="chat-send" id="worldSend">Send</button>
-    </div>
-   </div>
-   <p id="worldStatus" class="small chat-status"></p>
+   <p id="worldStatus" class="small"></p>
   </div>
  </section>
 
  <section id="communityPage" class="page">
   <div class="page-head"><button class="back" onclick="showPage('homePage')">← Back</button><h2>Community</h2></div>
-  <div class="chat-card">
-   <div class="chat-title">
-    <div class="chat-title-icon">👥</div>
-    <div><h3>Public Community</h3><p class="small">Connect and talk with everyone on ZENVIX.</p></div>
+  <div class="card">
+   <h3>💬 Public Community</h3>
+   <div id="messages"></div>
+   <div class="send-row">
+    <input id="messageInput" maxlength="2000" placeholder="Write a message...">
+    <button id="sendButton">Send</button>
    </div>
-   <div id="messages" class="chat-feed"></div>
-   <div class="chat-composer">
-    <div class="chat-tools">
-     <button class="chat-tool" onclick="chooseChatFile('communityFile')" title="Gallery">▧</button>
-     <button class="chat-tool" onclick="chooseCamera('communityFile')" title="Camera">📷</button>
-     <button class="chat-tool" onclick="startVoiceInput('messageInput','chatStatus')" title="Microphone">🎙</button>
-     <button class="chat-tool" onclick="chooseChatFile('communityFile')" title="Attach">＋</button>
-     <input class="chat-file" type="file" id="communityFile" accept="image/*" onchange="chatFileSelected(this,'chatStatus')">
-    </div>
-    <div class="chat-input-row">
-     <input id="messageInput" maxlength="2000" placeholder="Write a message...">
-     <button class="chat-send" id="sendButton">Send</button>
-    </div>
-   </div>
-   <p id="chatStatus" class="small chat-status"></p>
+   <p id="chatStatus" class="small"></p>
   </div>
  </section>
 
@@ -708,7 +360,7 @@ body.community-fullscreen #communityPage .chat-status{
  <button class="nav-item active" data-page="homePage"><span class="nav-icon">⌂</span>Home</button>
  <button class="nav-item" data-page="inboxPage"><span class="nav-icon">✉</span>Inbox</button>
  <button class="nav-item" data-page="groupsPage"><span class="nav-icon">♧</span>Groups</button>
- <button class="nav-item" data-page="profilePage"><span class="nav-icon">♙</span>Profile</button>
+ <button class="nav-item" data-page="profilePage"><span class="nav-icon">◉</span>Profile</button>
 </nav>
 
 <section id="groupRoomPage" class="room-screen">
@@ -719,20 +371,10 @@ body.community-fullscreen #communityPage .chat-status{
  </div>
  <div class="room-wrap">
   <div class="room-card"><h3>Group Members</h3><div id="groupRoomMembers"></div><p id="groupMembersStatus" class="small"></p></div>
-  <div class="chat-card">
-   <div class="chat-title"><div class="chat-title-icon">👥</div><div><h3>Group Conversation</h3><p class="small">Group members chat</p></div></div>
-   <div id="groupRoomMessages" class="chat-feed"></div>
-   <div class="chat-composer">
-    <div class="chat-tools">
-     <button class="chat-tool" onclick="chooseChatFile('groupFile')">▧</button>
-     <button class="chat-tool" onclick="chooseCamera('groupFile')">📷</button>
-     <button class="chat-tool" onclick="startVoiceInput('groupRoomInput','groupRoomStatus')">🎙</button>
-     <button class="chat-tool" onclick="chooseChatFile('groupFile')">＋</button>
-     <input class="chat-file" type="file" id="groupFile" accept="image/*" onchange="chatFileSelected(this,'groupRoomStatus')">
-    </div>
-    <div class="chat-input-row"><input id="groupRoomInput" maxlength="500" placeholder="Write a message..."><button class="chat-send" id="groupRoomSend">Send</button></div>
-   </div>
-   <p id="groupRoomStatus" class="small chat-status"></p>
+  <div class="room-card">
+   <h3>Group Conversation</h3><div id="groupRoomMessages" class="room-messages"></div>
+   <div class="send-row"><input id="groupRoomInput" maxlength="500" placeholder="Write a message..."><button id="groupRoomSend">Send</button></div>
+   <p id="groupRoomStatus" class="small"></p>
   </div>
  </div>
 </section>
@@ -744,20 +386,10 @@ body.community-fullscreen #communityPage .chat-status{
   <span>🔒</span>
  </div>
  <div class="room-wrap">
-  <div class="chat-card">
-   <div class="chat-title"><div class="chat-title-icon">🔒</div><div><h3>Private Conversation</h3><p class="small">Your private ZENVIX chat</p></div></div>
-   <div id="privateRoomMessages" class="chat-feed"></div>
-   <div class="chat-composer">
-    <div class="chat-tools">
-     <button class="chat-tool" onclick="chooseChatFile('privateFile')">▧</button>
-     <button class="chat-tool" onclick="chooseCamera('privateFile')">📷</button>
-     <button class="chat-tool" onclick="startVoiceInput('privateRoomInput','privateRoomStatus')">🎙</button>
-     <button class="chat-tool" onclick="chooseChatFile('privateFile')">＋</button>
-     <input class="chat-file" type="file" id="privateFile" accept="image/*" onchange="chatFileSelected(this,'privateRoomStatus')">
-    </div>
-    <div class="chat-input-row"><input id="privateRoomInput" maxlength="2000" placeholder="Write a message..."><button class="chat-send" id="privateRoomSend">Send</button></div>
-   </div>
-   <p id="privateRoomStatus" class="small chat-status"></p>
+  <div class="room-card">
+   <div id="privateRoomMessages" class="room-messages"></div>
+   <div class="send-row"><input id="privateRoomInput" maxlength="2000" placeholder="Write a message..."><button id="privateRoomSend">Send</button></div>
+   <p id="privateRoomStatus" class="small"></p>
   </div>
  </div>
 </section>
@@ -798,15 +430,10 @@ function loadScript(url){
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  if($(page))$(page).classList.add("active");
-
- const isCommunity=page==="communityPage";
- document.body.classList.toggle("community-fullscreen",isCommunity);
-
  document.querySelectorAll(".nav-item").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===page);
  });
-
- $("bottomNav").style.display=isCommunity?"none":"grid";
+ $("bottomNav").style.display="grid";
  window.scrollTo(0,0);
 }
 function openFeature(page){showPage(page)}
@@ -814,87 +441,6 @@ document.querySelectorAll(".nav-item").forEach(button=>{
  button.onclick=()=>showPage(button.dataset.page);
 });
 
-/* CHAT DESIGN HELPERS */
-function renderChatMessage(box,m,otherName){
- const item=document.createElement("div");
- const mine=!!currentUser&&m.uid===currentUser.uid;
- item.className="chat-line"+(mine?" mine":"");
-
- const avatar=document.createElement("div");
- avatar.className="chat-avatar";
- const nameText=mine?"You":(m.name||otherName||"Member");
- avatar.textContent=(nameText.charAt(0)||"M").toUpperCase();
-
- const content=document.createElement("div");
- content.className="chat-content";
-
- const name=document.createElement("div");
- name.className="chat-name";
- name.textContent=nameText;
-
- const bubble=document.createElement("div");
- bubble.className="chat-bubble";
- bubble.textContent=m.text||"";
-
- const time=document.createElement("div");
- time.className="chat-time";
- const stamp=m.timestamp||m.createdAt;
- time.textContent=stamp?new Date(stamp).toLocaleString():"";
-
- content.append(name,bubble,time);
- item.append(avatar,content);
- box.appendChild(item);
-}
-function showEmptyChat(box,message){
- box.innerHTML="";
- const empty=document.createElement("div");
- empty.className="chat-empty";
- empty.textContent=message;
- box.appendChild(empty);
-}
-function chooseChatFile(id){
- const file=$(id);
- if(file)file.click();
-}
-function chooseCamera(id){
- const file=$(id);
- if(file){
-  file.setAttribute("capture","environment");
-  file.click();
-  file.removeAttribute("capture");
- }
-}
-function chatFileSelected(input,statusId){
- if(!input.files||!input.files.length)return;
- const file=input.files[0];
- if($(statusId)){
-  $(statusId).textContent="Selected: "+file.name+". Image upload is not connected yet.";
- }
- input.value="";
-}
-function startVoiceInput(inputId,statusId){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  if($(statusId))$(statusId).textContent="Voice typing is not supported by this browser.";
-  return;
- }
- const recognition=new SpeechRecognition();
- recognition.lang="en-US";
- recognition.interimResults=false;
- recognition.maxAlternatives=1;
- recognition.onresult=e=>{
-  const spoken=e.results[0][0].transcript;
-  const input=$(inputId);
-  if(input)input.value+=(input.value?" ":"")+spoken;
- };
- recognition.onerror=e=>{
-  if($(statusId))$(statusId).textContent="Microphone: "+e.error;
- };
- recognition.start();
- if($(statusId))$(statusId).textContent="Listening...";
-}
-
-/* LOGIN */
 $("guestButton").onclick=async()=>{
  const name=$("displayName").value.trim();
  if(!name){$("loginStatus").textContent="Please enter your name.";return}
@@ -938,7 +484,6 @@ async function initializeZenvix(){
  }catch(e){showError("loginStatus",e)}
 }
 function showLogin(){
- document.body.classList.remove("community-fullscreen");
  $("loginPanel").style.display="block";$("appPanel").style.display="none";
  $("bottomNav").style.display="none";
 }
@@ -957,7 +502,7 @@ async function handleAuthState(user){
   localStorage.getItem("zenvixGuestName")||"Guest":
   user.displayName||"Zenvix Member";
  showApp();
- $("homeGreeting").innerHTML="Welcome, <span>"+escapeText(currentName)+"</span>";
+ $("homeGreeting").textContent="Welcome, "+currentName;
  $("profileEmail").textContent="Email: "+(user.email||"Guest Account");
  $("profileUid").textContent="Account ID: "+user.uid;
  $("status").textContent="Connecting to ZENVIX...";
@@ -979,19 +524,13 @@ function buildOwnerDashboard(){
  if(!isOwner()){panel.innerHTML="";return}
 
  panel.innerHTML=`
- <div class="owner-ai-card">
-  <div class="owner-banner" id="ownerBanner">
-   <div class="owner-crown">👑</div>
-   <div class="owner-banner-text">
-    <span class="small">AUTHORIZED OWNER ONLY</span>
-    <strong> ZENVIX OWNER DASHBOARD</strong>
-   </div>
-   <span class="owner-banner-arrow">›</span>
-  </div>
+ <div class="card owner-ai-card">
+  <span class="small">AUTHORIZED OWNER ONLY</span>
+  <h3>👑 ZENVIX OWNER DASHBOARD</h3>
+  <p class="small">Your private AI assistants. Only the authorized owner account can open this area.</p>
+  <button id="ownerAIButton">Open Private Owner AI Room</button>
 
-  <div id="ownerAIBox" style="display:none;padding:15px">
-   <p class="small">Your private AI assistants. Only the authorized owner account can open this area.</p>
-   <button id="ownerAIButton">Open Private Owner AI Room</button>
+  <div id="ownerAIBox" style="display:none">
    <h3 class="section-title">Your Three AI Assistants</h3>
    <div class="ai-agent-grid">
     <button class="ai-agent-button selected" data-agent="group-manager">
@@ -1023,10 +562,6 @@ function buildOwnerDashboard(){
   </div>
  </div>`;
 
- $("ownerBanner").onclick=()=>{
-  const box=$("ownerAIBox");
-  box.style.display=box.style.display==="none"?"block":"none";
- };
  $("ownerAIButton").onclick=()=>{
   const box=$("ownerAIBox");
   box.style.display=box.style.display==="none"?"block":"none";
@@ -1164,10 +699,13 @@ function startMessages(){
  stopMessages();messagesQuery=db.ref("messages").limitToLast(100);
  messagesQuery.on("value",snap=>{
   const box=$("messages");box.innerHTML="";
-  if(!snap.exists())showEmptyChat(box,"Welcome to ZENVIX Community. Start the conversation!");
   snap.forEach(child=>{
-   const m=child.val()||{};
-   renderChatMessage(box,m);
+   const m=child.val()||{},item=document.createElement("div");item.className="message";
+   const name=document.createElement("strong");name.textContent=m.name||"Member";
+   const content=document.createElement("div");content.textContent=m.text||"";
+   const time=document.createElement("div");time.className="small";
+   time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
+   item.append(name,content,time);box.appendChild(item);
   });
   box.scrollTop=box.scrollHeight;
  },e=>showError("chatStatus",e));
@@ -1193,12 +731,14 @@ function startWorldChat(){
  stopWorldChat();worldQuery=db.ref("worldMessages").limitToLast(100);
  worldQuery.on("value",snap=>{
   const box=$("worldMessages");box.innerHTML="";
-  if(!snap.exists())showEmptyChat(box,"Welcome to World Chat. Meet people around the world!");
   snap.forEach(child=>{
-   const m=child.val()||{};
-   renderChatMessage(box,m);
-  });
-  box.scrollTop=box.scrollHeight;
+   const m=child.val()||{},item=document.createElement("div");item.className="message";
+   const name=document.createElement("strong");name.textContent=m.name||"Member";
+   const content=document.createElement("div");content.textContent=m.text||"";
+   const time=document.createElement("div");time.className="small";
+   time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
+   item.append(name,content,time);box.appendChild(item);
+  });box.scrollTop=box.scrollHeight;
  },e=>showError("worldStatus",e));
 }
 $("worldSend").onclick=()=>sendPublicMessage("worldInput","worldStatus","worldMessages");
@@ -1255,12 +795,15 @@ async function openPrivateChat(otherUid,otherName){
   privateMessagesRef=db.ref("privateChats/"+id+"/messages").limitToLast(100);
   privateMessagesRef.on("value",snap=>{
    const box=$("privateRoomMessages");box.innerHTML="";
-   if(!snap.exists())showEmptyChat(box,"Start your private conversation.");
    snap.forEach(child=>{
-    const m=child.val()||{};
-    renderChatMessage(box,m,otherName);
-   });
-   box.scrollTop=box.scrollHeight;
+    const m=child.val()||{},item=document.createElement("div");
+    item.className="private-message";
+    const name=document.createElement("strong");name.textContent=m.uid===currentUser.uid?"You":otherName;
+    const content=document.createElement("div");content.textContent=m.text||"";
+    const time=document.createElement("div");time.className="small";
+    time.textContent=m.timestamp?new Date(m.timestamp).toLocaleString():"";
+    item.append(name,content,time);box.appendChild(item);
+   });box.scrollTop=box.scrollHeight;
   },e=>$("privateRoomStatus").textContent=e.message);
  }catch(e){$("privateInboxStatus").textContent="Private chat error: "+e.message}
 }
@@ -1362,12 +905,12 @@ async function openGroupRoom(id,name){
   groupMessagesRef.on("value",snap=>{
    if(!groupRoomOpen||activeGroupId!==id)return;
    const box=$("groupRoomMessages");box.innerHTML="";
-   if(!snap.exists())showEmptyChat(box,"Start the group conversation.");
    snap.forEach(child=>{
-    const m=child.val()||{};
-    renderChatMessage(box,m);
-   });
-   box.scrollTop=box.scrollHeight;
+    const m=child.val()||{},item=document.createElement("div");item.className="message";
+    const name=document.createElement("strong");name.textContent=m.name||"Member";
+    const content=document.createElement("div");content.textContent=m.text||"";
+    item.append(name,content);box.appendChild(item);
+   });box.scrollTop=box.scrollHeight;
   },e=>showError("groupRoomStatus",e));
  }catch(e){showError("groupRoomStatus",e)}
 }
@@ -1590,4 +1133,4 @@ if("serviceWorker" in navigator){
 initializeZenvix();
 </script>
 </body>
- </html>
+</html>
